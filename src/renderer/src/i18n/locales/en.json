@@ -1665,9 +1665,12 @@
         "deleteNotConfigured": "diagnostic upload endpoint is not configured for this build",
         "createFailed": "Could not create review file",
         "openFailed": "Could not open review file",
-        "sendFailed": "Could not send diagnostics",
-        "discardFailed": "Could not discard review file",
-        "deleteFailed": "Could not delete sent diagnostics"
+        "discardFailed": "Could not discard review file"
+      },
+      "local": {
+        "description": "Collects recent app activity and errors into a redacted file on this computer.",
+        "ready": "Your diagnostic file is ready ({{value0}}).",
+        "title": "App diagnostics"
       }
     },
     "repository": {
@@ -2437,9 +2440,6 @@
       }
     },
     "about": {
-      "star": {
-        "starred": "Starred"
-      },
       "servers": {
         "readyCount": "{{value0}} ready",
         "updateAll": "Update all",
@@ -3448,23 +3448,6 @@
       "pluginCommandKeybindings": {
         "group": "Plugins"
       },
-      "feedback": {
-        "image": {
-          "attachments": {
-            "fallbackName": "Image attachment",
-            "unsupportedType": "{{fileName}} is not a supported image type.",
-            "empty": "{{fileName}} is empty.",
-            "tooLarge": "{{fileName}} is larger than {{maxSize}}.",
-            "tooMany": "You can attach up to {{maxCount}} images.",
-            "totalTooLarge": "{{fileName}} would bring the attachments over {{maxSize}} in total.",
-            "dimensionsTooLarge": "{{fileName}} has dimensions that are too large to preview safely.",
-            "invalidImage": "{{fileName}} is not a valid supported image.",
-            "additionalErrors_one": "{{count}} additional image could not be attached.",
-            "additionalErrors_other": "{{count}} additional images could not be attached.",
-            "compressed": "{{fileName}} was compressed from {{originalSize}} to {{size}} to fit the attachment limit."
-          }
-        }
-      },
       "activateAiVaultStructuredSession": {
         "gone": "This chat is no longer on this host, so it cannot be reopened here.",
         "hostCannotOpen": "This chat can't be reopened until Orca is updated.",
@@ -3953,15 +3936,6 @@
         "9375620cc3": "Restart this session to use {{value0}}. It stays on the previous account until you do.",
         "6133594b12": "Keep old account"
       },
-      "FirstLaunchBanner": {
-        "b9e1b966c7": "Dismiss notice",
-        "94cc673726": "Got it",
-        "fc5cc29955": "Opt out",
-        "d1deebb050": "Privacy policy",
-        "958d2cc31b": "Anonymous counts of which features you use help us prioritize what to build. No file contents, prompts, terminal output, or anything that identifies you. Change anytime in Settings -> Privacy & Telemetry.",
-        "9784b4d7bc": "Help us decide what to build next",
-        "fcbee32f08": "Telemetry notice"
-      },
       "GitHubItemDialog": {
         "refreshTask": "Refresh task",
         "refreshTaskFailed": "Unable to refresh this task. Try again.",
@@ -4259,7 +4233,6 @@
         "f9eaa9e12d": "Add project",
         "6ca6ff404e": "ORCA",
         "520304a067": "Orca logo",
-        "c1cf168479": "Hide",
         "00cee697c1": "Run \"gh auth login\" in a terminal to connect your GitHub account.",
         "9f96d018b7": "GitHub CLI is not authenticated",
         "73e1ad4282": "Orca uses the GitHub CLI (gh) to show pull requests, issues, and checks.",
@@ -4268,9 +4241,6 @@
         "e5b7296d9d": "Git is not installed",
         "cd21242762": "Add a project to get started.",
         "9c00bd4adf": "Select a workspace from the sidebar to begin.",
-        "0d0ace8861": "Star on GitHub",
-        "ec43b38ba7": "Starred on GitHub",
-        "157bb5ecbb": "Open GitHub",
         "preflightDismiss": "Dismiss",
         "moveUpWorkspace": "Move up workspace",
         "moveDownWorkspace": "Move down workspace",
@@ -4672,16 +4642,6 @@
         "activityMonitorCount_other": "Monitoring {{count}} background tasks",
         "activityMonitorCount_one": "Monitoring {{count}} background task",
         "activitySubagentCount_one": "{{count}} subagent running"
-      },
-      "StarNagCard": {
-        "30c36231c1": "Orca is open source. If it helped today, a GitHub star helps other developers find it.",
-        "b5e685e4d9": "Dismiss",
-        "5f6df21046": "Enjoying Orca?",
-        "2d67b6c849": "Star on GitHub",
-        "af3c9bbb37": "Starring…",
-        "d32015fec7": "Opening...",
-        "157bb5ecbb": "Open GitHub",
-        "8c967b4d15": "Later"
       },
       "TaskPage": {
         "issueFilterState": "State",
@@ -7109,7 +7069,7 @@
         "share": {
           "card": {
             "utils": {
-              "19f4b4dc75": "github.com/stablyai/orca",
+              "19f4b4dc75": "github.com/oxwhcul/custom-orca",
               "d864fc5f98": "output",
               "5d66fdd7c2": "input",
               "7080aeaebb": "Reasoning",
@@ -7371,7 +7331,7 @@
           "66270286ac": "· You can retry safely.",
           "157de228b4": "Inspect skill",
           "69236de8d6": "Checking…",
-          "66cff7a804": "https://app.orca.dev/skills/share/…",
+          "66cff7a804": "orca://skills/share/…",
           "93eb0fe8c7": "Orca skill link",
           "releaseNotes": "Release notes:",
           "targetHeader": "Installation Target",
@@ -8106,30 +8066,6 @@
           "notImported": "Not imported",
           "notImportedHint": "These settings have no Orca equivalent and won't be saved."
         },
-        "SidebarFeedbackDialog": {
-          "8bf619e4cf": "Cancel",
-          "8de03e23c5": "Submit with your typed feedback only, or connect `gh` to include GitHub identity.",
-          "d20439c560": "Checking GitHub identity…",
-          "5b120b9634": "Submit anonymously",
-          "c9e5ea0791": "GitHub:",
-          "d46ddd66fc": "What could we improve?",
-          "3460258a54": "Follow on X",
-          "26108d3699": "Join Discord",
-          "d245c4ef6c": "GitHub issues",
-          "9b33530b3d": "Other ways to reach us",
-          "a828fa4aee": "Share what's working, what's broken, or what Orca should do next.",
-          "0eb643f07f": "Send Feedback",
-          "60b721e857": "Failed to submit feedback. Please try again.",
-          "7a46c228b8": "Thanks for the feedback.",
-          "a2fd890d9e": "Please enter feedback before submitting.",
-          "f2e42e1307": "Send",
-          "69969ba364": "Sending…",
-          "imageReadFailed": "Could not read the attached images. Try attaching them again.",
-          "attachWhileSending": "Wait for the current feedback to finish sending before attaching more images.",
-          "imagesNotDelivered": "Feedback sent, but image delivery could not be confirmed.",
-          "imagesRejected": "Feedback sent. Your screenshots were too large to upload and were not included.",
-          "imagesNotIncluded": "Feedback sent. Your screenshots could not be uploaded and were not included."
-        },
         "SidebarFilter": {
           "e3b3898218": "Add project",
           "92a23e6d07": "Reset filters",
@@ -8186,20 +8122,14 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Restart Orca",
-          "29c56f30ee": "Check for Updates",
-          "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
-          "5f83d86d92": "Changelog",
-          "cdc87f897e": "Docs",
           "e565171a7c": "Keyboard Shortcuts",
-          "4cf5b868d7": "Send Feedback",
           "a428c25998": "Settings",
           "2991a0106c": "Help",
           "4e8f5710d3": "Couldn't restart Orca.",
           "5161eef55d": "Restarting Orca…",
           "f8a2c91d4e": "Milestones",
-          "b7e4d2a19c": "Onboarding",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "Onboarding"
         },
         "SidebarToolbar": {
           "87d0064026": "Workspace board moved to the bottom bar",
@@ -8978,12 +8908,6 @@
         "WorktreeDeveloperMenu": {
           "developer": "Developer",
           "parkTerminal": "Park terminal"
-        },
-        "SidebarFeedbackImageAttachments": {
-          "screenshotsHint": "Attach up to {{count}} screenshots, {{maxSize}} total",
-          "attachImages": "Attach",
-          "preparing": "Preparing attachments…",
-          "removeImage": "Remove {{fileName}}"
         },
         "WorkspaceKanbanSearchField": {
           "bdb753c78d": "No workspaces match",
@@ -10039,10 +9963,6 @@
           "confirm_running_work_close": "Confirm before closing active chats or terminals",
           "5cb5475664": "Confirm before closing pinned tabs"
         },
-        "GeneralSupportSection": {
-          "6922c1fa2b": "Star Orca on GitHub",
-          "964acc6bb4": "Star"
-        },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "Could not start the update download.",
           "ceb579abaf": "Check for app updates and install a newer Orca version.",
@@ -10438,34 +10358,12 @@
         "PrivacyDiagnosticBundleControls": {
           "dc8404a930": "Create diagnostic file",
           "a5acaffdb6": "Discard",
-          "aca2c8a367": "Send to support",
-          "798b6f0be5": "Open review file",
-          "2ae9a6b63e": "Done",
-          "7f14a1733c": "Delete sent file",
-          "2801d4ce22": "Copy reference ID",
-          "d8be621237": "Open the review file first.",
-          "61676df223": "Diagnostics sent. Share this reference ID with support: {{value0}}.",
-          "fd7b3891af": "You opened the review file ({{value0}}). Send that file to support, or discard it.",
-          "62340d4439": "Your review file is ready ({{value0}}). Open it to see what would be sent, then choose whether to send it to support.",
-          "19ec5e29b3": "Collects recent app activity and errors into a redacted file you can review before sending. Nothing is uploaded until you choose to send it."
+          "798b6f0be5": "Open review file"
         },
         "PrivacyDiagnosticsSection": {
-          "af2fc82cde": "Send app diagnostics to support",
-          "c18cbe45df": "Sent diagnostics deleted",
-          "7a4944595b": "Could not copy reference ID",
-          "13eb2c65a1": "Reference ID copied",
           "860bca9ec9": "Review file discarded",
-          "49fc6c80e8": "Diagnostics sent",
           "db3228e01a": "Review file opened",
           "a2b3505c77": "Review file created"
-        },
-        "PrivacyPane": {
-          "36e0e2e63b": "environment variable. Unset it and restart to re-enable.",
-          "79a0f3c16c": "Telemetry is disabled by the",
-          "e3970bbbf5": "Telemetry is disabled because a CI environment variable is set. Unset it and restart.",
-          "fe904ac984": "Share anonymous usage data",
-          "77410e0566": "Privacy policy",
-          "8bfdd23a88": "Help us figure out what to build next. Orca sends anonymous counts of which features you use and where things break."
         },
         "QuickCommandsList": {
           "noSearchMatches": "No commands match this search."
@@ -12195,13 +12093,6 @@
         },
         "general": {
           "search": {
-            "bdfb6dc21b": "like",
-            "e6b01c8e30": "feedback",
-            "b65665703a": "support",
-            "06ea5a69a6": "github",
-            "e4fb4516d0": "star",
-            "e0b8c8bc25": "Support the project with a GitHub star via the gh CLI.",
-            "36a72f0d9e": "Star Orca on GitHub",
             "95b63edde7": "claude",
             "3462308bd3": "tokens",
             "660528b048": "cost",
@@ -12688,16 +12579,6 @@
         "privacy": {
           "search": {
             "3922051573": "data",
-            "e8bc614a18": "disable",
-            "d8191ae5ca": "environment variable",
-            "94e04427f6": "env",
-            "664f1a8984": "continuous integration",
-            "5854a5c752": "ci",
-            "69637f4dc4": "orca_telemetry_disabled",
-            "058550f6bc": "do_not_track",
-            "83a6cd79b3": "do not track",
-            "f7a2d9f137": "Environment variables that disable telemetry transmission.",
-            "e058a3c98d": "Telemetry environment variables",
             "1686c07fee": "support",
             "c0494ff48a": "diagnostics",
             "8b08f32366": "App diagnostics and support sharing controls.",
@@ -12708,13 +12589,11 @@
             "b021b9cb81": "anonymous",
             "79c319948b": "usage",
             "77d3180def": "telemetry",
-            "b707cc3981": "Help improve Orca by sending anonymous feature-usage events.",
             "2b5a5c312f": "posthog",
             "4104f6f0f3": "analytics",
             "10124159f1": "privacy",
             "aa3b794c17": "Anonymous product usage data, diagnostics, and telemetry controls.",
-            "a966af0840": "Privacy & telemetry",
-            "6776226be7": "Share anonymous usage data"
+            "a966af0840": "Privacy & telemetry"
           }
         },
         "quick": {
@@ -19295,32 +19174,15 @@
         "report": {
           "CrashReportDialog": {
             "835037edc9": "Orca",
-            "8e24fe4f75": "Crash report sent.",
             "8b8473c544": "Crash report copied.",
-            "765591798d": "Checking for crash reports...",
-            "ead6fc0510": "No automatic crash report was captured. You can still send details and include recent diagnostic logs when available."
-          },
-          "submit": {
-            "notice": {
-              "unknownError": "The crash report request failed before it returned a reason.",
-              "ticketUploaded": "Diagnostic ticket {{value0}} was uploaded but not linked.",
-              "uncheckDiagnostics": "Uncheck \"Attach recent diagnostic logs\" and try again, or copy the details.",
-              "checkConnection": "Check your connection and try again, or copy the details.",
-              "notSent": "Crash report wasn't sent",
-              "copyDetails": "Copy Details",
-              "sentWithoutDiagnostics": "Crash report sent without diagnostic logs",
-              "diagnosticsReason": "Diagnostic logs were not attached: {{value0}}"
-            }
+            "765591798d": "Checking for crash reports..."
           },
           "copy": {
             "copyFailed": "Crash report details could not be copied."
           },
           "CrashReportDialogSurface": {
-            "reportTitle": "Report a crash",
             "uiErrorTitle": "Orca hit a recoverable UI error",
             "closedTitle": "Orca closed unexpectedly",
-            "reportDescription": "Send a privacy-safe crash report. Recent redacted diagnostic logs are included when available.",
-            "uiErrorDescription": "Send a privacy-safe diagnostic report to help us understand the failed UI surface.",
             "reportNotesPlaceholder": "Optional: what happened?",
             "uiErrorNotesPlaceholder": "Optional: what were you doing before this UI error?",
             "renderError": "React render error",
@@ -20723,22 +20585,6 @@
       },
       "ShortcutKeyCombo": {
         "07eb4985a1": "Double-tap {{value0}}"
-      },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "Starred — thank you!",
-            "githubOpened": "GitHub opened",
-            "opening": "Opening…",
-            "starring": "Starring…",
-            "openGithub": "Open GitHub",
-            "starOnGithub": "Star on GitHub",
-            "onboardingCompleted": "Onboarding completed!",
-            "body": "If you’re enjoying Orca so far, a GitHub star helps other developers discover it.",
-            "dismiss": "Dismiss",
-            "later": "Later"
-          }
-        }
       },
       "nativeChat": {
         "contextMenu": {
@@ -25065,7 +24911,6 @@
     "crash": {
       "report": {
         "CrashReportDialogSurface": {
-          "closedSummary": "Send a privacy-safe report so we can fix it.",
           "closedNotesQuestion": "What were you doing? (optional)"
         }
       }
@@ -30667,7 +30512,7 @@
         "origin": "From {{who}}'s link",
         "originAnonymous": "From a shared link",
         "back": "Back",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…"
+        "linkPlaceholder": "orca://bots/share/…"
       },
       "review": {
         "reviewAgain": "Review again",
@@ -31864,23 +31709,18 @@
   },
   "crashReport": {
     "freeze": {
-      "attachmentsOmitted": "The saved freeze report and diagnostic logs were not attached: {{value0}}",
-      "description": "Send the saved freeze report to help us understand what happened.",
-      "notSent": "Freeze report wasn't sent",
       "notes": "Optional: what were you doing before Orca froze?",
-      "sent": "Freeze report sent.",
-      "sentWithoutAttachments": "Details sent without the saved freeze report or diagnostic logs",
-      "summary": "Orca stopped responding",
-      "title": "Report a freeze",
-      "uncheckAttachments": "Uncheck \"Include the saved freeze report and recent logs (redacted)\" and try again, or copy the details.",
-      "includeRedacted": "Include the saved freeze report and recent logs (redacted)"
+      "summary": "Orca stopped responding"
     },
-    "includeRecentLogsRedacted": "Include recent logs (redacted)",
     "details": "Details",
     "copyDetails": "Copy details",
-    "dontSend": "Don’t send",
-    "sending": "Sending…",
-    "sendReport": "Send report"
+    "local": {
+      "close": "Close",
+      "description": "Crash details stay on this computer. Copy them if you want to share them.",
+      "freezeTitle": "Orca stopped responding",
+      "noReport": "No automatic crash report was captured.",
+      "title": "Crash details"
+    }
   },
   "tabBar": {
     "createRow": {
@@ -31963,7 +31803,7 @@
     "suggestionInstall": "Install",
     "suggestionUse": "Use",
     "browseOnline": "Browse",
-    "browseOnlineLabel": "Browse community translations on orca.dev (opens in your browser)"
+    "browseOnlineLabel": "Browse community translations (opens in your browser)"
   },
   "files": {
     "changedFile": {

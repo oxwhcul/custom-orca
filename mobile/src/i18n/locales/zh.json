@@ -2189,6 +2189,9 @@
         "pageRouteGrantMissing": "此界面需要更新版本的应用",
         "pageRouteUnlisted": "主机的工作区不包含此界面"
       }
+    },
+    "submission": {
+      "disabled": "此构建版本已禁用发送诊断信息。"
     }
   },
   "dictation": {
@@ -4153,11 +4156,9 @@
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "无法打开链接。请重试",
-      "socialProfile": "Orca 的 X 主页",
       "sourceCode": "Orca 源代码",
       "tagline": "助力开发者百倍提效的开源智能体 IDE",
-      "title": "关于",
-      "website": "Orca 网站"
+      "title": "关于"
     },
     "appUpdateSettingsRows": {
       "checkFailed": "检查失败",
@@ -8055,7 +8056,7 @@
         "originAnonymous": "来自分享链接",
         "back": "返回",
         "continue": "继续",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…",
+        "linkPlaceholder": "orca://bots/share/…",
         "link": "链接",
         "paste": "粘贴",
         "have": "你已拥有此 bot",

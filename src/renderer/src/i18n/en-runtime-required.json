@@ -32,7 +32,6 @@
   },
   "agentCliUpdate": {
     "antigravityProduct": "Antigravity CLI",
-    "dshProduct": "DeepSeek Harness",
     "auggieProduct": "Auggie",
     "claudeProduct": "Claude Code",
     "codebuddyProduct": "CodeBuddy Code",
@@ -41,6 +40,7 @@
     "copilotShortProduct": "Copilot CLI",
     "cursorProduct": "Cursor CLI",
     "devinProduct": "Devin CLI",
+    "dshProduct": "DeepSeek Harness",
     "gooseProduct": "Goose CLI",
     "grokProduct": "Grok Build",
     "hermesProduct": "Hermes Agent",
@@ -892,6 +892,11 @@
           "permissionsRequired_one": "{{value0}} permission required before agents can operate app windows.",
           "permissionsRequired_other": "{{value0}} permissions required before agents can operate app windows."
         },
+        "privacy": {
+          "search": {
+            "ead1deded2": "share"
+          }
+        },
         "repository": {
           "search": {
             "keepForkUpToDate": "Keep Fork Up to Date"
@@ -1396,14 +1401,6 @@
       "emulator": {
         "androidSdkNotFound": "Android SDK not found. Install Android Studio and set ANDROID_HOME.",
         "xcodeSimulatorToolsUnavailable": "Xcode Simulator tools are unavailable. Install full Xcode, open it once, then select it with `sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer`."
-      },
-      "feedback": {
-        "image": {
-          "attachments": {
-            "additionalErrors_one": "{{count}} additional image could not be attached.",
-            "additionalErrors_other": "{{count}} additional images could not be attached."
-          }
-        }
       },
       "rateLimits": {
         "errors": {

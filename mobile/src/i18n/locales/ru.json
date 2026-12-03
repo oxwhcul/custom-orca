@@ -2309,6 +2309,9 @@
         "pageRouteGrantMissing": "для этого экрана требуется более новая версия приложения",
         "pageRouteUnlisted": "в рабочем пространстве на сервере нет этого экрана"
       }
+    },
+    "submission": {
+      "disabled": "Отправка диагностики отключена в этой сборке."
     }
   },
   "dictation": {
@@ -4400,11 +4403,9 @@
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "Не удалось открыть ссылку. Повторите попытку.",
-      "socialProfile": "Orca в X",
       "sourceCode": "Исходный код Orca",
       "tagline": "IDE с открытым кодом и агентами: разработка в 100 раз быстрее",
-      "title": "О приложении",
-      "website": "Сайт Orca"
+      "title": "О приложении"
     },
     "appUpdateSettingsRows": {
       "checkFailed": "Не удалось проверить",
@@ -8122,7 +8123,7 @@
         "full": "Полный доступ",
         "back": "Назад",
         "continue": "Продолжить",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…",
+        "linkPlaceholder": "orca://bots/share/…",
         "link": "Ссылка",
         "paste": "Вставить",
         "open": "Открыть",

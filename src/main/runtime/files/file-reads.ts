@@ -33,7 +33,7 @@ import {
   filePreviewForPath
 } from '../../../shared/file-preview/file-preview-kind'
 import { detectImageFileSignature } from '../../../shared/file-content/image-file-signature'
-import { resolveRuntimeAuthorizedPath } from './chat-scratch-file-root'
+import { authorizeRuntimePathAsync, resolveRuntimeAuthorizedPath } from './chat-scratch-file-root'
 import {
   NodeFileReadTooLargeError,
   readNodeFileWithinLimit
@@ -211,7 +211,7 @@ export class RuntimeFileReads {
     length: number
   ): Promise<RuntimeFileReadChunkResult> {
     requireLocalRuntimeFileRoute(await this.host.resolveRuntimeFileTarget(worktreeSelector))
-    const authorizedPath = await resolveRuntimeAuthorizedPath(filePath, this.host.requireStore())
+    const authorizedPath = await authorizeRuntimePathAsync(filePath, this.host.requireStore())
     return readLocalFileRange(authorizedPath, offset, length)
   }
 

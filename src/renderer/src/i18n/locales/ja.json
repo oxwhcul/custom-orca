@@ -859,9 +859,12 @@
         "deleteNotConfigured": "このビルドでは診断情報のアップロード先エンドポイントが設定されていません",
         "createFailed": "確認用ファイルを作成できませんでした",
         "openFailed": "確認用ファイルを開けませんでした",
-        "sendFailed": "診断情報を送信できませんでした",
-        "discardFailed": "確認用ファイルを破棄できませんでした",
-        "deleteFailed": "送信済みの診断情報を削除できませんでした"
+        "discardFailed": "確認用ファイルを破棄できませんでした"
+      },
+      "local": {
+        "description": "最近のアプリの操作とエラーを、機密情報を伏せたファイルとしてこのコンピューターにまとめます。",
+        "ready": "診断ファイルの準備ができました（{{value0}}）。",
+        "title": "アプリの診断"
       }
     },
     "repository": {
@@ -1519,9 +1522,6 @@
       }
     },
     "about": {
-      "star": {
-        "starred": "スター済み"
-      },
       "servers": {
         "readyCount": "{{value0}} 件準備完了",
         "updateAll": "すべて更新",
@@ -2413,22 +2413,6 @@
       "pluginCommandKeybindings": {
         "group": "プラグイン"
       },
-      "feedback": {
-        "image": {
-          "attachments": {
-            "fallbackName": "画像の添付",
-            "unsupportedType": "{{fileName}} は対応していない画像形式です。",
-            "empty": "{{fileName}} は空です。",
-            "tooLarge": "{{fileName}} は {{maxSize}} を超えています。",
-            "tooMany": "画像は最大 {{maxCount}} 件まで添付できます。",
-            "dimensionsTooLarge": "{{fileName}} は画像サイズが大きすぎるため、安全にプレビューできません。",
-            "invalidImage": "{{fileName}} は有効な画像として読み取れません。",
-            "additionalErrors_other": "ほかに {{count}} 件の画像を添付できませんでした。",
-            "totalTooLarge": "{{fileName}} を追加すると添付ファイルの合計が {{maxSize}} を超えます。",
-            "compressed": "{{fileName}} を添付ファイルの上限に収めるため、{{originalSize}} から {{size}} に圧縮しました。"
-          }
-        }
-      },
       "activateAiVaultStructuredSession": {
         "gone": "このチャットはこのホスト上に存在しないため、ここで再度開くことはできません。",
         "hostCannotOpen": "Orca が更新されるまで、このチャットを再度開くことはできません。",
@@ -2913,15 +2897,6 @@
         "9375620cc3": "このセッションを再起動して {{value0}} を使用してください。それまでは前のアカウントのままです。",
         "6133594b12": "以前のアカウントを保持"
       },
-      "FirstLaunchBanner": {
-        "b9e1b966c7": "通知を閉じる",
-        "94cc673726": "了解",
-        "fc5cc29955": "オプトアウト",
-        "d1deebb050": "プライバシーポリシー",
-        "958d2cc31b": "使用している機能を匿名でカウントすることは、何を構築するかを優先するのに役立ちます。ファイルの内容、プロンプト、ターミナル出力など、あなたを特定するものは何もありません。 [設定] -> [プライバシーとテレメトリ]でいつでも変更できます。",
-        "9784b4d7bc": "次に何を構築するかを決定するのにご協力ください",
-        "fcbee32f08": "テレメトリ通知"
-      },
       "GitHubItemDialog": {
         "refreshTask": "タスクを更新",
         "refreshTaskFailed": "このタスクを更新できませんでした。もう一度お試しください。",
@@ -3215,7 +3190,6 @@
         "f9eaa9e12d": "プロジェクトを追加",
         "6ca6ff404e": "ORCA",
         "520304a067": "Orca のロゴ",
-        "c1cf168479": "非表示",
         "00cee697c1": "ターミナルで「gh auth login」を実行して、GitHub アカウントに接続します。",
         "9f96d018b7": "GitHub CLI が認証されていません",
         "73e1ad4282": "Orca は、GitHub CLI (gh) を使用して、PR、Issue、チェックを表示します。",
@@ -3224,9 +3198,6 @@
         "e5b7296d9d": "Git がインストールされていません",
         "cd21242762": "プロジェクトを追加して開始します。",
         "9c00bd4adf": "開始するには、サイドバーからワークスペースを選択します。",
-        "0d0ace8861": "GitHub でスターを付ける",
-        "ec43b38ba7": "GitHub でスター済み",
-        "157bb5ecbb": "GitHub を開く",
         "preflightDismiss": "閉じる",
         "moveUpWorkspace": "前のワークスペースを選択",
         "moveDownWorkspace": "次のワークスペースを選択",
@@ -3593,16 +3564,6 @@
       },
       "SelectedTextCopyMenu": {
         "9b40d7b018": "コピー"
-      },
-      "StarNagCard": {
-        "30c36231c1": "Orca はオープンソースです。今日役に立ったなら、GitHub のスターが他の開発者の発見につながります。",
-        "b5e685e4d9": "閉じる",
-        "5f6df21046": "Orca を楽しんでいますか？",
-        "2d67b6c849": "GitHub でスターを付ける",
-        "af3c9bbb37": "スターを付けています…",
-        "d32015fec7": "開いています…",
-        "157bb5ecbb": "GitHub を開く",
-        "8c967b4d15": "後で"
       },
       "TaskPage": {
         "issueFilterState": "状態",
@@ -5984,7 +5945,7 @@
         "share": {
           "card": {
             "utils": {
-              "19f4b4dc75": "github.com/stablyai/orca",
+              "19f4b4dc75": "github.com/oxwhcul/custom-orca",
               "d864fc5f98": "出力",
               "5d66fdd7c2": "入力",
               "7080aeaebb": "推論",
@@ -6308,7 +6269,7 @@
           "66270286ac": "・安全にリトライできる。",
           "157de228b4": "スキルを検査する",
           "69236de8d6": "確認中…",
-          "66cff7a804": "https://app.orca.dev/skills/share/…",
+          "66cff7a804": "orca://skills/share/…",
           "93eb0fe8c7": "Orca のスキルリンク",
           "releaseNotes": "リリースノート:",
           "targetHeader": "インストール対象",
@@ -6907,30 +6868,6 @@
           "notImported": "インポートされない設定",
           "notImportedHint": "これらの設定には Orca で対応するものがないため、保存されません。"
         },
-        "SidebarFeedbackDialog": {
-          "8bf619e4cf": "キャンセル",
-          "8de03e23c5": "入力したフィードバックのみを送信するか、「gh」に接続して GitHub ID を含めます。",
-          "d20439c560": "GitHub ID を確認しています…",
-          "5b120b9634": "匿名で送信",
-          "c9e5ea0791": "GitHub:",
-          "d46ddd66fc": "何を改善できるでしょうか?",
-          "3460258a54": "Xをフォロー",
-          "26108d3699": "Discord に参加",
-          "d245c4ef6c": "GitHub Issue",
-          "9b33530b3d": "その他の連絡方法",
-          "a828fa4aee": "何が機能しているのか、何が壊れているのか、Orca が次に何をすべきかを共有します。",
-          "0eb643f07f": "フィードバックを送信する",
-          "60b721e857": "フィードバックの送信に失敗しました。もう一度試す。",
-          "7a46c228b8": "フィードバックありがとうございます。",
-          "a2fd890d9e": "送信する前に、フィードバックを入力してください。",
-          "f2e42e1307": "送信",
-          "69969ba364": "送信中…",
-          "imageReadFailed": "添付された画像を読み取れませんでした。もう一度添付してください。",
-          "attachWhileSending": "現在のフィードバックの送信が完了してから、画像を追加してください。",
-          "imagesNotDelivered": "フィードバックを送信しましたが、画像が届いたかどうかは確認できませんでした。",
-          "imagesNotIncluded": "フィードバックを送信しました。スクリーンショットをアップロードできなかったため、含まれていません。",
-          "imagesRejected": "フィードバックを送信しました。スクリーンショットが大きすぎてアップロードできなかったため、含まれていません。"
-        },
         "SidebarFilter": {
           "e3b3898218": "プロジェクトを追加",
           "92a23e6d07": "フィルターをリセットする",
@@ -6986,20 +6923,14 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Orca を再起動",
-          "29c56f30ee": "アップデートをチェックする",
-          "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
-          "5f83d86d92": "変更履歴",
-          "cdc87f897e": "ドキュメント",
           "e565171a7c": "キーボードショートカット",
-          "4cf5b868d7": "フィードバックを送信する",
           "a428c25998": "設定",
           "2991a0106c": "ヘルプ",
           "4e8f5710d3": "Orca を再起動できませんでした。",
           "5161eef55d": "Orca を再起動しています…",
           "f8a2c91d4e": "マイルストーン",
-          "b7e4d2a19c": "オンボーディング",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "オンボーディング"
         },
         "SidebarToolbar": {
           "87d0064026": "ワークスペースボードは下部バーに移動しました",
@@ -7821,12 +7752,6 @@
         "WorktreeDeveloperMenu": {
           "developer": "Developer",
           "parkTerminal": "ターミナルを退避"
-        },
-        "SidebarFeedbackImageAttachments": {
-          "preparing": "添付ファイルを準備しています…",
-          "attachImages": "Attach",
-          "removeImage": "{{fileName}} を削除",
-          "screenshotsHint": "スクリーンショットを最大 {{count}} 件、合計 {{maxSize}} まで添付できます"
         },
         "WorkspaceKanbanSearchField": {
           "bdb753c78d": "一致するワークスペースはありません",
@@ -8817,10 +8742,6 @@
           "editor_preview_tabs": "ファイルを参照するときにプレビュータブを再利用する",
           "confirm_running_work_close": "実行中のチャットやターミナルを閉じる前に確認する"
         },
-        "GeneralSupportSection": {
-          "6922c1fa2b": "GitHub 上のスター Orca",
-          "964acc6bb4": "スター"
-        },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "アップデートのダウンロードを開始できませんでした。",
           "ceb579abaf": "アプリのアップデートを確認し、新規 Orca バージョンをインストールします。",
@@ -9216,34 +9137,12 @@
         "PrivacyDiagnosticBundleControls": {
           "dc8404a930": "診断ファイルを作成",
           "a5acaffdb6": "破棄",
-          "aca2c8a367": "サポートに送信",
-          "798b6f0be5": "確認用ファイルを開く",
-          "2ae9a6b63e": "完了",
-          "7f14a1733c": "送信済みファイルを削除",
-          "2801d4ce22": "参照 ID をコピー",
-          "d8be621237": "先に確認用ファイルを開いてください。",
-          "61676df223": "診断情報を送信しました。サポートにこの参照 ID を共有してください: {{value0}}。",
-          "fd7b3891af": "確認用ファイル（{{value0}}）を開きました。このファイルをサポートに送信するか、破棄できます。",
-          "62340d4439": "確認用ファイル（{{value0}}）の準備ができました。開いて送信内容を確認してから、サポートに送信するか選択してください。",
-          "19ec5e29b3": "最近のアプリ操作とエラーを、送信前に確認できる編集済みファイルにまとめます。送信を選ぶまで何もアップロードされません。"
+          "798b6f0be5": "確認用ファイルを開く"
         },
         "PrivacyDiagnosticsSection": {
-          "af2fc82cde": "アプリ診断情報をサポートに送信",
-          "c18cbe45df": "送信済みの診断情報を削除しました",
-          "7a4944595b": "参照 ID をコピーできませんでした",
-          "13eb2c65a1": "参照 ID をコピーしました",
           "860bca9ec9": "確認用ファイルを破棄しました",
-          "49fc6c80e8": "診断情報を送信しました",
           "db3228e01a": "確認用ファイルを開きました",
           "a2b3505c77": "確認用ファイルを作成しました"
-        },
-        "PrivacyPane": {
-          "36e0e2e63b": "環境変数。設定を解除し、再起動して再度有効にします。",
-          "79a0f3c16c": "テレメトリは、",
-          "e3970bbbf5": "CI 環境変数が設定されているため、テレメトリは無効になっています。設定を解除して再起動してください。",
-          "fe904ac984": "匿名の使用状況データを共有する",
-          "77410e0566": "プライバシーポリシー",
-          "8bfdd23a88": "次に何を構築するかを考えるのに協力してください。 Orca は、使用した機能と問題が発生した場所の匿名のカウントを送信します。"
         },
         "QuickCommandsPane": {
           "8764c6e9e4": "{{value0}} を削除",
@@ -10950,13 +10849,6 @@
         },
         "general": {
           "search": {
-            "bdfb6dc21b": "のように",
-            "e6b01c8e30": "フィードバック",
-            "b65665703a": "サポート",
-            "06ea5a69a6": "GitHub",
-            "e4fb4516d0": "星",
-            "e0b8c8bc25": "gh CLI を介して GitHub スターでプロジェクトをサポートします。",
-            "36a72f0d9e": "GitHub 上のスター Orca",
             "95b63edde7": "claude",
             "3462308bd3": "トークン",
             "660528b048": "料金",
@@ -11443,16 +11335,6 @@
         "privacy": {
           "search": {
             "3922051573": "データ",
-            "e8bc614a18": "無効化",
-            "d8191ae5ca": "環境変数",
-            "94e04427f6": "環境",
-            "664f1a8984": "継続的インテグレーション",
-            "5854a5c752": "ci",
-            "69637f4dc4": "orca_telemetry_disabled",
-            "058550f6bc": "追跡しない",
-            "83a6cd79b3": "追跡しない",
-            "f7a2d9f137": "テレメトリ送信を無効にする環境変数。",
-            "e058a3c98d": "テレメトリ環境変数",
             "1686c07fee": "サポート",
             "c0494ff48a": "診断",
             "8b08f32366": "アプリ診断とサポート共有のコントロール。",
@@ -11463,13 +11345,11 @@
             "b021b9cb81": "匿名",
             "79c319948b": "使用量",
             "77d3180def": "テレメトリー",
-            "b707cc3981": "匿名の機能使用イベントを送信して、Orca の改善にご協力ください。",
             "2b5a5c312f": "posthog",
             "4104f6f0f3": "分析",
             "10124159f1": "プライバシー",
             "aa3b794c17": "匿名の製品使用状況データ、診断、テレメトリ制御。",
-            "a966af0840": "プライバシーとテレメトリ",
-            "6776226be7": "匿名の使用状況データを共有する"
+            "a966af0840": "プライバシーとテレメトリ"
           }
         },
         "quick": {
@@ -17998,32 +17878,15 @@
         "report": {
           "CrashReportDialog": {
             "835037edc9": "Orca",
-            "8e24fe4f75": "クラッシュレポートが送信されました。",
             "8b8473c544": "クラッシュレポートがコピーされました。",
-            "765591798d": "クラッシュレポートを確認しています…",
-            "ead6fc0510": "自動のクラッシュレポートは取得されませんでした。詳細を送信し、利用できる場合は最近の診断ログを添付できます。"
-          },
-          "submit": {
-            "notice": {
-              "unknownError": "クラッシュレポートの要求が、理由を返す前に失敗しました。",
-              "ticketUploaded": "診断チケット {{value0}} はアップロードされましたが、関連付けられていません。",
-              "uncheckDiagnostics": "[最近の診断ログを添付] のチェックを外してもう一度試すか、詳細をコピーしてください。",
-              "checkConnection": "接続を確認してもう一度試すか、詳細をコピーしてください。",
-              "notSent": "クラッシュレポートは送信されませんでした",
-              "copyDetails": "詳細をコピー",
-              "sentWithoutDiagnostics": "診断ログなしでクラッシュレポートを送信しました",
-              "diagnosticsReason": "診断ログは添付されませんでした: {{value0}}"
-            }
+            "765591798d": "クラッシュレポートを確認しています…"
           },
           "copy": {
             "copyFailed": "クラッシュレポートの詳細をコピーできませんでした。"
           },
           "CrashReportDialogSurface": {
-            "reportTitle": "クラッシュを報告",
             "uiErrorTitle": "Orca で回復可能な UI エラーが発生しました",
             "closedTitle": "Orca が予期せず終了しました",
-            "reportDescription": "プライバシーに配慮したクラッシュレポートを送信します。利用可能な場合は、機密情報を除去した最近の診断ログが含まれます。",
-            "uiErrorDescription": "プライバシーに配慮した診断レポートを送信して、失敗した UI の把握にご協力ください。",
             "reportNotesPlaceholder": "任意: 何が起きましたか？",
             "uiErrorNotesPlaceholder": "任意: この UI エラーの前に何をしていましたか？",
             "renderErrorIn": "{{surface}} で React レンダリングエラー",
@@ -19398,22 +19261,6 @@
       },
       "ShortcutKeyCombo": {
         "07eb4985a1": "{{value0}} を 2 回押す"
-      },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "スターを付けました。ありがとうございます！",
-            "githubOpened": "GitHub を開きました",
-            "opening": "開いています…",
-            "starring": "スターを付けています…",
-            "openGithub": "GitHub を開く",
-            "starOnGithub": "GitHub でスターを付ける",
-            "onboardingCompleted": "初期設定が完了しました！",
-            "body": "ここまでの Orca を気に入っていただけたら、GitHub でスターを付けると他の開発者が見つけやすくなります。",
-            "dismiss": "閉じる",
-            "later": "後で"
-          }
-        }
       },
       "nativeChat": {
         "contextMenu": {
@@ -23533,7 +23380,6 @@
     "crash": {
       "report": {
         "CrashReportDialogSurface": {
-          "closedSummary": "修正に役立つ、プライバシーに配慮したレポートを送信してください。",
           "closedNotesQuestion": "何をしていましたか?（任意）"
         }
       }
@@ -29982,7 +29828,7 @@
         "origin": "{{who}} のリンクから",
         "originAnonymous": "共有リンクから",
         "back": "戻る",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…"
+        "linkPlaceholder": "orca://bots/share/…"
       },
       "review": {
         "reviewAgain": "再確認",
@@ -30525,23 +30371,18 @@
   },
   "crashReport": {
     "freeze": {
-      "attachmentsOmitted": "保存済みのフリーズレポートと診断ログは添付されませんでした: {{value0}}",
-      "description": "何が起きたのかを把握するため、保存済みのフリーズレポートを送信してください。",
-      "notSent": "フリーズレポートを送信できませんでした",
       "notes": "任意: Orca がフリーズする前に何をしていましたか？",
-      "sent": "フリーズレポートを送信しました。",
-      "sentWithoutAttachments": "保存済みのフリーズレポートと診断ログなしで詳細を送信しました",
-      "summary": "Orca が応答しなくなりました",
-      "title": "フリーズを報告",
-      "includeRedacted": "保存済みのフリーズレポートと最近のログを含める（秘匿化済み）",
-      "uncheckAttachments": "Uncheck \"Include the saved freeze report and recent logs (redacted)\" and try again, or copy the details."
+      "summary": "Orca が応答しなくなりました"
     },
-    "includeRecentLogsRedacted": "最近のログを含める（秘匿化済み）",
     "details": "詳細",
     "copyDetails": "詳細をコピー",
-    "dontSend": "送信しない",
-    "sending": "送信中…",
-    "sendReport": "レポートを送信"
+    "local": {
+      "close": "閉じる",
+      "description": "クラッシュの詳細はこのコンピューターに保存されます。共有する場合はコピーしてください。",
+      "freezeTitle": "Orca が応答しなくなりました",
+      "noReport": "自動クラッシュレポートは記録されていません。",
+      "title": "クラッシュの詳細"
+    }
   },
   "tabBar": {
     "createRow": {
@@ -30623,7 +30464,7 @@
     "suggestionInstall": "インストール",
     "suggestionUse": "使用",
     "browseOnline": "参照",
-    "browseOnlineLabel": "orca.dev でコミュニティ翻訳を参照（ブラウザで開きます）"
+    "browseOnlineLabel": "コミュニティ翻訳を参照（ブラウザで開きます）"
   },
   "agentCliUpdate": {
     "updating": "更新中…",

@@ -2188,6 +2188,9 @@
         "pageRouteGrantMissing": "この画面には、より新しいバージョンのアプリが必要です",
         "pageRouteUnlisted": "ホストのワークスペースにこの画面は含まれていません"
       }
+    },
+    "submission": {
+      "disabled": "このビルドでは診断情報の送信は無効になっています。"
     }
   },
   "dictation": {
@@ -4145,11 +4148,9 @@
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "リンクを開けませんでした。再試行してください。",
-      "socialProfile": "Orca の X アカウント",
       "sourceCode": "Orca のソースコード",
       "tagline": "100 倍の生産性を目指す開発者向けのオープンソース Agent IDE",
-      "title": "Orca について",
-      "website": "Orca のウェブサイト"
+      "title": "Orca について"
     },
     "appUpdateSettingsRows": {
       "checkFailed": "確認できませんでした",
@@ -7581,7 +7582,7 @@
         "originAnonymous": "共有リンクから",
         "back": "戻る",
         "continue": "続行",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…",
+        "linkPlaceholder": "orca://bots/share/…",
         "link": "リンク",
         "paste": "貼り付け",
         "have": "このボットはすでにあります",

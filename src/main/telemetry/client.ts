@@ -41,8 +41,12 @@ export { shouldOptOutSdkAtInit } from './posthog-transport'
 const TELEMETRY_ENABLED = true
 
 // Telemetry is disabled in this build: no identity or write key exists, so nothing is transmitted.
-const BUILD_IDENTITY = null as 'stable' | 'rc' | null
-const WRITE_KEY = null as string | null
+// Read through a typed object so the literal nulls don't narrow the types below to `null`.
+const TRANSPORT: { identity: 'stable' | 'rc' | null; writeKey: string | null } = {
+  identity: null,
+  writeKey: null
+}
+const { identity: BUILD_IDENTITY, writeKey: WRITE_KEY } = TRANSPORT
 const IS_OFFICIAL_BUILD: boolean = false
 
 let posthog: PostHog | null = null

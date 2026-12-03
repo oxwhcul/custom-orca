@@ -24,7 +24,7 @@ import {
   effectiveTeamPolicyForServer,
   readDesktopRemoteServerPolicyContext,
   readTeamRemoteServerPolicyContext,
-  resolveRemoteServerReleaseTarget,
+  type resolveRemoteServerReleaseTarget,
   validatePinnedInstallPolicy,
   type RemoteServerPolicyContext,
   type RemoteServerPolicySettingsReader,
@@ -148,8 +148,7 @@ export async function enforceRemoteServerUpdaterPolicy(options: {
       return fail(method, 'invalid_argument', 'Invalid updater.install parameters.', hostRuntimeId)
     }
     const { expectedVersion } = parsed.data
-    const verdict = validatePinnedInstallPolicy(currentVersion, expectedVersion, policyContext)
-    if (verdict !== 'allow') {
+    if (validatePinnedInstallPolicy(currentVersion, expectedVersion, policyContext) !== 'allow') {
       return blockedByPolicy(method, hostRuntimeId)
     }
     if (

@@ -67,7 +67,6 @@
 1 src/renderer/src/components/comment-markdown/chat-markdown-math-rendering.ts
 2 src/renderer/src/components/comment-markdown/comment-markdown-block-pipeline.tsx
 1 src/renderer/src/components/crash-report/CrashReportDialog.tsx
-1 src/renderer/src/components/crash-report/CrashReportDialogSurface.tsx
 3 src/renderer/src/components/crash-report/use-crash-report-copy.ts
 1 src/renderer/src/components/dashboard/board/use-agent-kanban-lane-virtualizer.ts
 1 src/renderer/src/components/dashboard/snapshot/useLiveDashboardSnapshot.ts
@@ -228,7 +227,6 @@
 1 src/renderer/src/components/onboarding/ThemeLookGallery.tsx
 1 src/renderer/src/components/onboarding/ThemeStep.tsx
 2 src/renderer/src/components/onboarding/YoloPermissionsControl.tsx
-2 src/renderer/src/components/onboarding/telemetry/FirstLaunchBanner.tsx
 2 src/renderer/src/components/onboarding/use-onboarding-flow-actions.ts
 11 src/renderer/src/components/onboarding/use-onboarding-flow.ts
 2 src/renderer/src/components/onboarding/use-onboarding-yolo-permissions.ts
@@ -342,8 +340,7 @@
 1 src/renderer/src/components/settings/navigation/useSettingsNavigationMetadata.ts
 1 src/renderer/src/components/settings/notifications/NotificationSoundSection.tsx
 1 src/renderer/src/components/settings/page/use-settings-interaction-controller.ts
-6 src/renderer/src/components/settings/privacy/PrivacyDiagnosticsSection.tsx
-1 src/renderer/src/components/settings/privacy/PrivacyPane.tsx
+3 src/renderer/src/components/settings/privacy/PrivacyDiagnosticsSection.tsx
 1 src/renderer/src/components/settings/quick-commands/QuickCommandsPane.tsx
 1 src/renderer/src/components/settings/repository/RepositoryFormatterSection.tsx
 3 src/renderer/src/components/settings/repository/RepositoryJiraProjectSection.tsx
@@ -439,7 +436,6 @@
 2 src/renderer/src/components/skills/sharing/use-owned-skill-shares.ts
 1 src/renderer/src/components/sparse/SparseCheckoutPresetSelect.tsx
 1 src/renderer/src/components/ssh-host-recovery/SshHostMoveAnywayAction.tsx
-2 src/renderer/src/components/star-nag/StarNagAgentValueMomentObserver.tsx
 1 src/renderer/src/components/stats/ShareUsageButton.tsx
 1 src/renderer/src/components/status-bar/accounts/use-provider-account-list.ts
 1 src/renderer/src/components/status-bar/resources/use-resource-view-visible.ts

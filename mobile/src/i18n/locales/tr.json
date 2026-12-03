@@ -2193,6 +2193,9 @@
         "pageRouteGrantMissing": "bu ekran için uygulamanın daha yeni bir sürümü gerekiyor",
         "pageRouteUnlisted": "sunucunun çalışma alanı bu ekranı içermiyor"
       }
+    },
+    "submission": {
+      "disabled": "Bu derlemede tanılama bilgisi gönderme devre dışı."
     }
   },
   "dictation": {
@@ -4160,11 +4163,9 @@
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "Bağlantı açılamadı. Yeniden deneyin.",
-      "socialProfile": "X'te Orca",
       "sourceCode": "Orca kaynak kodu",
       "tagline": "100 kat daha üretken geliştiriciler için açık kaynaklı ajan IDE'si",
-      "title": "Hakkında",
-      "website": "Orca web sitesi"
+      "title": "Hakkında"
     },
     "appUpdateSettingsRows": {
       "checkFailed": "Kontrol edilemedi",
@@ -8382,7 +8383,7 @@
         "originAnonymous": "Paylaşılan bağlantıdan",
         "back": "Geri",
         "continue": "Devam et",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…",
+        "linkPlaceholder": "orca://bots/share/…",
         "link": "Bağlantı",
         "paste": "Yapıştır",
         "have": "Bu bot zaten sizde var",

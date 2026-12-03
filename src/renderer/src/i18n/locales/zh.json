@@ -735,9 +735,12 @@
         "deleteNotConfigured": "此构建版本未配置诊断信息上传端点",
         "createFailed": "无法创建查看文件",
         "openFailed": "无法打开查看文件",
-        "sendFailed": "无法发送诊断信息",
-        "discardFailed": "无法丢弃查看文件",
-        "deleteFailed": "无法删除已发送的诊断信息"
+        "discardFailed": "无法丢弃查看文件"
+      },
+      "local": {
+        "description": "将近期应用活动和错误收集到此电脑上的一个脱敏文件中。",
+        "ready": "诊断文件已就绪（{{value0}}）。",
+        "title": "应用诊断"
       }
     },
     "repository": {
@@ -1521,9 +1524,6 @@
       }
     },
     "about": {
-      "star": {
-        "starred": "已加星标"
-      },
       "servers": {
         "readyCount": "{{value0}} 个就绪",
         "updateAll": "全部更新",
@@ -2415,22 +2415,6 @@
       "pluginCommandKeybindings": {
         "group": "插件"
       },
-      "feedback": {
-        "image": {
-          "attachments": {
-            "fallbackName": "图片附件",
-            "unsupportedType": "{{fileName}} 不是受支持的图片类型",
-            "empty": "{{fileName}} 为空",
-            "tooLarge": "{{fileName}} 大于 {{maxSize}}",
-            "tooMany": "最多可附加 {{maxCount}} 张图片",
-            "dimensionsTooLarge": "{{fileName}} 的尺寸过大，无法安全预览",
-            "invalidImage": "{{fileName}} 不是有效的受支持图片",
-            "additionalErrors_other": "还有 {{count}} 张图片无法附加",
-            "totalTooLarge": "{{fileName}} 将使附件总大小超过 {{maxSize}}",
-            "compressed": "已将 {{fileName}} 从 {{originalSize}} 压缩到 {{size}}，以符合附件大小限制"
-          }
-        }
-      },
       "activateAiVaultStructuredSession": {
         "gone": "此聊天已不在这台主机上，无法在此重新打开",
         "hostCannotOpen": "更新 Orca 后才能重新打开此聊天",
@@ -2915,15 +2899,6 @@
         "9375620cc3": "重启此会话以使用 {{value0}}，在重启之前，它将继续使用旧账户",
         "6133594b12": "保留旧账户"
       },
-      "FirstLaunchBanner": {
-        "b9e1b966c7": "关闭通知",
-        "94cc673726": "知道了",
-        "fc5cc29955": "退出",
-        "d1deebb050": "隐私政策",
-        "958d2cc31b": "你使用的功能的匿名计数有助于我们确定要构建的内容的优先级，没有文件内容、提示、终端输出或任何可以识别你身份的内容，随时在“设置”->“隐私和遥测”中进行更改",
-        "9784b4d7bc": "帮助我们决定下一步要构建什么",
-        "fcbee32f08": "遥测通知"
-      },
       "GitHubItemDialog": {
         "3cd5ae5b7b": "没有更改任何文件",
         "filesUnavailable": "无法加载更改的文件",
@@ -3217,7 +3192,6 @@
         "f9eaa9e12d": "添加项目",
         "6ca6ff404e": "ORCA",
         "520304a067": "Orca 标志",
-        "c1cf168479": "隐藏",
         "00cee697c1": "在终端中运行\"gh auth login\"以连接你的 GitHub 账户",
         "9f96d018b7": "GitHub CLI 未经过身份验证",
         "73e1ad4282": "Orca 使用 GitHub CLI (gh) 来显示 PR、议题和检查",
@@ -3226,9 +3200,6 @@
         "e5b7296d9d": "未安装 Git",
         "cd21242762": "添加一个项目即可开始",
         "9c00bd4adf": "从侧边栏中选择一个工作区开始",
-        "0d0ace8861": "在 GitHub 上 Star",
-        "ec43b38ba7": "感谢你的 Star",
-        "157bb5ecbb": "打开 GitHub",
         "preflightDismiss": "关闭",
         "moveUpWorkspace": "上移工作区",
         "moveDownWorkspace": "下移工作区",
@@ -3595,16 +3566,6 @@
       },
       "SelectedTextCopyMenu": {
         "9b40d7b018": "复制"
-      },
-      "StarNagCard": {
-        "30c36231c1": "Orca 是开源项目，如果它今天帮到了你，GitHub 星标会帮助其他开发者找到它",
-        "b5e685e4d9": "关闭",
-        "5f6df21046": "喜欢 Orca 吗？",
-        "2d67b6c849": "在 GitHub 上点击 Star",
-        "af3c9bbb37": "正在Star…",
-        "d32015fec7": "正在打开...",
-        "157bb5ecbb": "打开 GitHub",
-        "8c967b4d15": "稍后"
       },
       "TaskPage": {
         "issueFilterState": "状态",
@@ -5986,7 +5947,7 @@
         "share": {
           "card": {
             "utils": {
-              "19f4b4dc75": "github.com/stablyai/orca",
+              "19f4b4dc75": "github.com/oxwhcul/custom-orca",
               "d864fc5f98": "输出",
               "5d66fdd7c2": "输入",
               "7080aeaebb": "推理",
@@ -6336,7 +6297,7 @@
           "66270286ac": "· 可以安全重试",
           "157de228b4": "查看技能",
           "69236de8d6": "正在检查…",
-          "66cff7a804": "https://app.orca.dev/skills/share/…",
+          "66cff7a804": "orca://skills/share/…",
           "93eb0fe8c7": "Orca 技能链接",
           "releaseNotes": "发行说明：",
           "targetHeader": "安装目标",
@@ -6905,30 +6866,6 @@
           "notImported": "未导入",
           "notImportedHint": "这些设置在 Orca 中没有对应项，不会被保存"
         },
-        "SidebarFeedbackDialog": {
-          "8bf619e4cf": "取消",
-          "8de03e23c5": "仅提交你输入的反馈，或连接\"gh\"以包含 GitHub 身份",
-          "d20439c560": "检查 GitHub 身份...",
-          "5b120b9634": "匿名提交",
-          "c9e5ea0791": "GitHub：",
-          "d46ddd66fc": "我们可以改进什么？",
-          "3460258a54": "关注 X",
-          "26108d3699": "加入 Discord",
-          "d245c4ef6c": "GitHub 议题",
-          "9b33530b3d": "其他联系我们的方式",
-          "a828fa4aee": "分享什么是有效的、什么是有问题的，或者 Orca 接下来应该做什么",
-          "0eb643f07f": "发送反馈",
-          "60b721e857": "提交反馈失败，请再试一次",
-          "7a46c228b8": "感谢你的反馈",
-          "a2fd890d9e": "请在提交前输入反馈",
-          "f2e42e1307": "发送",
-          "69969ba364": "正在发送...",
-          "imageReadFailed": "无法读取附加的图片，请重新附加",
-          "attachWhileSending": "请等待当前反馈发送完成，再附加更多图片",
-          "imagesNotDelivered": "反馈已发送，但无法确认图片已送达",
-          "imagesNotIncluded": "反馈已发送，你的截图无法上传，未包含在内",
-          "imagesRejected": "反馈已发送，你的截图过大，无法上传，未包含在内"
-        },
         "SidebarFilter": {
           "e3b3898218": "添加项目",
           "92a23e6d07": "重置筛选条件",
@@ -6984,20 +6921,14 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "重启 Orca",
-          "29c56f30ee": "检查更新",
-          "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
-          "5f83d86d92": "变更日志",
-          "cdc87f897e": "文档",
           "e565171a7c": "键盘快捷键",
-          "4cf5b868d7": "发送反馈",
           "a428c25998": "设置",
           "2991a0106c": "帮助",
           "4e8f5710d3": "无法重新启动 Orca",
           "5161eef55d": "正在重启 Orca…",
           "f8a2c91d4e": "里程碑",
-          "b7e4d2a19c": "入门引导",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "入门引导"
         },
         "SidebarToolbar": {
           "87d0064026": "工作区板已移到底部栏",
@@ -7819,12 +7750,6 @@
         "WorktreeDeveloperMenu": {
           "developer": "开发者",
           "parkTerminal": "停放终端"
-        },
-        "SidebarFeedbackImageAttachments": {
-          "preparing": "正在准备附件…",
-          "attachImages": "添加图片",
-          "removeImage": "移除 {{fileName}}",
-          "screenshotsHint": "最多附加 {{count}} 张截图，总计 {{maxSize}}"
         },
         "WorkspaceKanbanSearchField": {
           "bdb753c78d": "没有匹配的工作区",
@@ -8829,10 +8754,6 @@
           "editor_preview_tabs": "浏览文件时复用预览标签页",
           "confirm_running_work_close": "关闭活动聊天或终端前确认"
         },
-        "GeneralSupportSection": {
-          "6922c1fa2b": "点击 Orca Star 支持项目",
-          "964acc6bb4": "加星标"
-        },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "无法开始更新下载",
           "ceb579abaf": "检查应用程序更新并安装较新的 Orca 版本",
@@ -9189,34 +9110,12 @@
         "PrivacyDiagnosticBundleControls": {
           "dc8404a930": "创建诊断文件",
           "a5acaffdb6": "放弃",
-          "aca2c8a367": "发送给支持团队",
-          "798b6f0be5": "打开查看文件",
-          "2ae9a6b63e": "完成",
-          "7f14a1733c": "删除已发送文件",
-          "2801d4ce22": "复制参考 ID",
-          "d8be621237": "请先打开查看文件",
-          "61676df223": "诊断信息已发送，请将此参考 ID 分享给支持团队：{{value0}}",
-          "fd7b3891af": "你已打开查看文件({{value0}})，可以将此文件发送给支持团队，或将其丢弃",
-          "62340d4439": "查看文件已准备好({{value0}})，打开它查看将发送的内容，然后选择是否发送给支持团队",
-          "19ec5e29b3": "将最近的应用活动和错误收集到一个已编辑的文件中，供你在发送前查看，只有在你选择发送后才会上传"
+          "798b6f0be5": "打开查看文件"
         },
         "PrivacyDiagnosticsSection": {
-          "af2fc82cde": "将应用诊断信息发送给支持团队",
-          "c18cbe45df": "已删除发送的诊断信息",
-          "7a4944595b": "无法复制参考 ID",
-          "13eb2c65a1": "已复制参考 ID",
           "860bca9ec9": "已丢弃查看文件",
-          "49fc6c80e8": "诊断信息已发送",
           "db3228e01a": "已打开查看文件",
           "a2b3505c77": "已创建查看文件"
-        },
-        "PrivacyPane": {
-          "36e0e2e63b": "环境变量，取消设置并重新启动以重新启用",
-          "79a0f3c16c": "遥测被禁用",
-          "e3970bbbf5": "由于设置了 CI 环境变量，遥测被禁用，取消设置并重新启动",
-          "fe904ac984": "共享匿名使用数据",
-          "77410e0566": "隐私政策",
-          "8bfdd23a88": "帮助我们弄清楚下一步要构建什么，Orca 会发送匿名计数，记录你使用的功能以及出现故障的位置"
         },
         "QuickCommandsPane": {
           "8764c6e9e4": "删除 {{value0}}",
@@ -10933,13 +10832,6 @@
         },
         "general": {
           "search": {
-            "bdfb6dc21b": "喜欢",
-            "e6b01c8e30": "反馈",
-            "b65665703a": "支持",
-            "06ea5a69a6": "GitHub",
-            "e4fb4516d0": "星星",
-            "e0b8c8bc25": "点赞 GitHub Star 支持该项目(通过 gh CLI)",
-            "36a72f0d9e": "在 GitHub 上 Star Orca",
             "95b63edde7": "claude",
             "3462308bd3": "Token",
             "660528b048": "成本",
@@ -11426,16 +11318,6 @@
         "privacy": {
           "search": {
             "3922051573": "数据",
-            "e8bc614a18": "禁用",
-            "d8191ae5ca": "环境变量",
-            "94e04427f6": "环境",
-            "664f1a8984": "持续集成",
-            "5854a5c752": "ci",
-            "69637f4dc4": "orca_telemetry_disabled",
-            "058550f6bc": "不跟踪",
-            "83a6cd79b3": "不跟踪",
-            "f7a2d9f137": "禁用遥测传输的环境变量",
-            "e058a3c98d": "遥测环境变量",
             "1686c07fee": "支持",
             "c0494ff48a": "诊断",
             "8b08f32366": "应用诊断和支持共享控件",
@@ -11446,13 +11328,11 @@
             "b021b9cb81": "匿名",
             "79c319948b": "用量",
             "77d3180def": "遥测",
-            "b707cc3981": "通过发送匿名功能使用事件来帮助改进 Orca",
             "2b5a5c312f": "邮差",
             "4104f6f0f3": "分析",
             "10124159f1": "隐私",
             "aa3b794c17": "匿名产品使用数据、诊断和遥测控制",
-            "a966af0840": "隐私与遥测",
-            "6776226be7": "共享匿名使用数据"
+            "a966af0840": "隐私与遥测"
           }
         },
         "quick": {
@@ -18020,32 +17900,15 @@
         "report": {
           "CrashReportDialog": {
             "835037edc9": "Orca",
-            "8e24fe4f75": "已发送错误报告",
             "8b8473c544": "已复制错误报告",
-            "765591798d": "正在检查错误报告...",
-            "ead6fc0510": "没有捕获到自动崩溃报告，你仍然可以发送详情，并在可用时包含最近的诊断日志"
-          },
-          "submit": {
-            "notice": {
-              "unknownError": "崩溃报告请求在返回原因之前失败",
-              "ticketUploaded": "诊断工单 {{value0}} 已上传但未关联",
-              "uncheckDiagnostics": "取消勾选“附加最近的诊断日志”并重试，或复制详细信息",
-              "checkConnection": "请检查网络连接并重试，或复制详细信息",
-              "notSent": "崩溃报告未发送",
-              "copyDetails": "复制详情",
-              "sentWithoutDiagnostics": "崩溃报告已发送，但未附带诊断日志",
-              "diagnosticsReason": "诊断日志未附加：{{value0}}"
-            }
+            "765591798d": "正在检查错误报告..."
           },
           "copy": {
             "copyFailed": "无法复制崩溃报告详细信息"
           },
           "CrashReportDialogSurface": {
-            "reportTitle": "报告崩溃",
             "uiErrorTitle": "Orca 遇到了可恢复的界面错误",
             "closedTitle": "Orca 意外关闭",
-            "reportDescription": "发送一份保护隐私的崩溃报告。如有可用，会附上最近经过脱敏的诊断日志",
-            "uiErrorDescription": "发送一份保护隐私的诊断报告，帮助我们了解出错的界面部分",
             "reportNotesPlaceholder": "可选：发生了什么？",
             "uiErrorNotesPlaceholder": "可选：出现此界面错误前你在做什么？",
             "renderErrorIn": "{{surface}} 中的 React 渲染错误",
@@ -19420,22 +19283,6 @@
       },
       "ShortcutKeyCombo": {
         "07eb4985a1": "双击 {{value0}}"
-      },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "已Star，谢谢！",
-            "githubOpened": "已打开 GitHub",
-            "opening": "正在打开…",
-            "starring": "正在Star…",
-            "openGithub": "打开 GitHub",
-            "starOnGithub": "在 GitHub 上点击 Star",
-            "onboardingCompleted": "入门流程已完成！",
-            "body": "如果你目前喜欢 Orca，在 GitHub 上点击 Star 可以帮助其他开发者发现它",
-            "dismiss": "关闭",
-            "later": "稍后"
-          }
-        }
       },
       "nativeChat": {
         "contextMenu": {
@@ -23584,7 +23431,6 @@
     "crash": {
       "report": {
         "CrashReportDialogSurface": {
-          "closedSummary": "发送保护隐私的报告，帮助我们修复问题",
           "closedNotesQuestion": "你当时在做什么？（可选）"
         }
       }
@@ -29391,7 +29237,7 @@
         "origin": "来自 {{who}} 的链接",
         "originAnonymous": "来自分享链接",
         "back": "返回",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…"
+        "linkPlaceholder": "orca://bots/share/…"
       },
       "review": {
         "reviewAgain": "重新检查",
@@ -30989,23 +30835,18 @@
   },
   "crashReport": {
     "freeze": {
-      "attachmentsOmitted": "已保存的卡死报告和诊断日志未附加：{{value0}}",
-      "description": "发送已保存的卡死报告，帮助我们了解发生了什么",
-      "notSent": "卡死报告未发送",
       "notes": "可选：Orca 卡死前你在做什么？",
-      "sent": "卡死报告已发送",
-      "sentWithoutAttachments": "详情已发送，但未附带已保存的卡死报告或诊断日志",
-      "summary": "Orca 停止响应",
-      "title": "报告卡死",
-      "uncheckAttachments": "取消勾选“包含已保存的卡顿报告和近期日志（已脱敏）”并重试，或复制详细信息",
-      "includeRedacted": "包含已保存的卡顿报告和近期日志（已脱敏）"
+      "summary": "Orca 停止响应"
     },
     "copyDetails": "复制详情",
-    "sendReport": "发送报告",
-    "dontSend": "不发送",
-    "includeRecentLogsRedacted": "包含近期日志（已脱敏）",
     "details": "详情",
-    "sending": "正在发送…"
+    "local": {
+      "close": "关闭",
+      "description": "崩溃详情保留在此电脑上。如需分享，请复制。",
+      "freezeTitle": "Orca 已停止响应",
+      "noReport": "未捕获到自动崩溃报告。",
+      "title": "崩溃详情"
+    }
   },
   "tabBar": {
     "createRow": {
@@ -31087,7 +30928,7 @@
     "suggestionInstall": "安装",
     "suggestionUse": "使用",
     "browseOnline": "浏览",
-    "browseOnlineLabel": "在 orca.dev 上浏览社区翻译（在浏览器中打开）"
+    "browseOnlineLabel": "浏览社区翻译（在浏览器中打开）"
   },
   "agentCliUpdate": {
     "updating": "正在更新…",

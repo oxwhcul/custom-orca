@@ -153,7 +153,7 @@ describe('enforceRemoteServerUpdaterPolicy', () => {
     })
   })
 
-  it('allows disableUpdates with unmet minimumVersion through check, download, and install, blocks once at or above minimum, and keeps emergency floor override', async () => {
+  it('answers check as not-available, allows download and install under disableUpdates with unmet minimumVersion, blocks once at or above minimum, and keeps emergency floor override', async () => {
     const teamPolicy = { orgIds: ['org'], disableUpdates: true, minimumVersion: '2.1.0' }
     const belowMinPolicy = () => ({
       teamPolicy,
@@ -162,22 +162,23 @@ describe('enforceRemoteServerUpdaterPolicy', () => {
       getUpdateDelayDays: () => 0
     })
 
-    // Server on 2.0.0 is below minimumVersion 2.1.0: check, download, and install 2.1.0 are allowed.
+    // Server on 2.0.0 is below minimumVersion 2.1.0: download and install 2.1.0 are allowed,
+    // but this build never looks up releases, so check answers not-available itself.
+    const fetchReleaseTags = vi.fn(async () => ({ tags: ['v2.1.0'], state: 'ready' as const }))
+    const notAvailable = {
+      kind: 'respond',
+      response: { ok: true, result: { status: { state: 'not-available' } } }
+    }
     const checkBelow = await enforceRemoteServerUpdaterPolicy({
       method: 'updater.check',
       params: {},
       runtimeId: 'rt_host',
       getPolicyContext: belowMinPolicy,
       getHostStatus: async () => hostStatus({ appVersion: '2.0.0' }),
-      deps: {
-        fetchReleaseTags: async () => ({ tags: ['v2.1.0'], state: 'ready' as const })
-      }
+      deps: { fetchReleaseTags }
     })
-    expect(checkBelow).toEqual({
-      kind: 'forward',
-      params: { targetTag: 'v2.1.0' },
-      validatedRuntimeId: 'rt_host'
-    })
+    expect(checkBelow).toMatchObject(notAvailable)
+    expect(fetchReleaseTags).not.toHaveBeenCalled()
 
     const downloadBelow = await enforceRemoteServerUpdaterPolicy({
       method: 'updater.download',
@@ -235,15 +236,10 @@ describe('enforceRemoteServerUpdaterPolicy', () => {
       runtimeId: 'rt_host',
       getPolicyContext: emergencyPolicy,
       getHostStatus: async () => hostStatus({ appVersion: '2.1.0' }),
-      deps: {
-        fetchReleaseTags: async () => ({ tags: ['v2.2.0'], state: 'ready' as const })
-      }
+      deps: { fetchReleaseTags }
     })
-    expect(checkEmergency).toEqual({
-      kind: 'forward',
-      params: { targetTag: 'v2.2.0' },
-      validatedRuntimeId: 'rt_host'
-    })
+    expect(checkEmergency).toMatchObject(notAvailable)
+    expect(fetchReleaseTags).not.toHaveBeenCalled()
     const installEmergency = await enforceRemoteServerUpdaterPolicy({
       method: 'updater.install',
       params: { expectedVersion: '2.2.0' },
@@ -736,6 +732,10 @@ describe('enforceRelayedUpdaterFrame', () => {
     expect(olderUpdaterResult.pinnedVersionSupported).toBeUndefined()
 
     // Relayed phone updates honor disableUpdates + minimumVersion identically to desktop.
+    const relayFetchReleaseTags = vi.fn(async () => ({
+      tags: ['v2.1.0'],
+      state: 'ready' as const
+    }))
     const relayMinPolicy = () => ({
       teamPolicy: { orgIds: ['org'], disableUpdates: true, minimumVersion: '2.1.0' },
       emergencyFloor: null,
@@ -751,7 +751,7 @@ describe('enforceRelayedUpdaterFrame', () => {
             runtimeId: 'rt_host',
             getPolicyContext: relayMinPolicy,
             getHostStatus: async () => hostStatus({ appVersion: '2.0.0' }),
-            deps: { fetchReleaseTags: async () => ({ tags: ['v2.1.0'], state: 'ready' as const }) }
+            deps: { fetchReleaseTags: relayFetchReleaseTags }
           })
       },
       host,
@@ -761,8 +761,14 @@ describe('enforceRelayedUpdaterFrame', () => {
       phone,
       () => true
     )
-    expect(relayCheckBelow).not.toBeNull()
-    expect(JSON.parse(relayCheckBelow!).params).toEqual({ targetTag: 'v2.1.0' })
+    expect(relayCheckBelow).toBeNull()
+    expect(relayFetchReleaseTags).not.toHaveBeenCalled()
+    expect(replies).toHaveLength(2)
+    expect(JSON.parse(replies[1])).toMatchObject({
+      id: 'req_rel_1',
+      ok: true,
+      result: { status: { state: 'not-available' } }
+    })
 
     const relayInstallBelow = await enforceRelayedUpdaterFrame(
       {

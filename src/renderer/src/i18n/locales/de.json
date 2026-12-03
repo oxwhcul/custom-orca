@@ -1598,9 +1598,12 @@
         "deleteNotConfigured": "der Upload-Endpunkt für Diagnosedaten ist für diesen Build nicht konfiguriert",
         "createFailed": "Datei zur Prüfung konnte nicht erstellt werden",
         "openFailed": "Datei zur Prüfung konnte nicht geöffnet werden",
-        "sendFailed": "Diagnosedaten konnten nicht gesendet werden",
-        "discardFailed": "Datei zur Prüfung konnte nicht verworfen werden",
-        "deleteFailed": "Gesendete Diagnosedaten konnten nicht gelöscht werden"
+        "discardFailed": "Datei zur Prüfung konnte nicht verworfen werden"
+      },
+      "local": {
+        "description": "Sammelt die letzten App-Aktivitäten und Fehler in einer geschwärzten Datei auf diesem Computer.",
+        "ready": "Deine Diagnosedatei ist bereit ({{value0}}).",
+        "title": "App-Diagnose"
       }
     },
     "repository": {
@@ -2276,9 +2279,6 @@
       }
     },
     "about": {
-      "star": {
-        "starred": "Stern vergeben"
-      },
       "servers": {
         "readyCount": "{{value0}} bereit",
         "updateAll": "Alle aktualisieren",
@@ -3171,23 +3171,6 @@
       "pluginCommandKeybindings": {
         "group": "Plugins"
       },
-      "feedback": {
-        "image": {
-          "attachments": {
-            "fallbackName": "Bildanhang",
-            "unsupportedType": "{{fileName}} hat keinen unterstützten Bildtyp.",
-            "empty": "{{fileName}} ist leer.",
-            "tooLarge": "{{fileName}} ist größer als {{maxSize}}.",
-            "tooMany": "Es können bis zu {{maxCount}} Bilder angehängt werden.",
-            "totalTooLarge": "Mit {{fileName}} würden die Anhänge insgesamt {{maxSize}} überschreiten.",
-            "dimensionsTooLarge": "Die Abmessungen von {{fileName}} sind zu groß für eine sichere Vorschau.",
-            "invalidImage": "{{fileName}} ist kein gültiges Bild in einem unterstützten Format.",
-            "additionalErrors_one": "{{count}} weiteres Bild konnte nicht angehängt werden.",
-            "additionalErrors_other": "{{count}} weitere Bilder konnten nicht angehängt werden.",
-            "compressed": "{{fileName}} wurde von {{originalSize}} auf {{size}} komprimiert, um das Anhangslimit einzuhalten."
-          }
-        }
-      },
       "activateAiVaultStructuredSession": {
         "gone": "Dieser Chat befindet sich nicht mehr auf diesem Host und kann hier daher nicht erneut geöffnet werden.",
         "hostCannotOpen": "Dieser Chat kann erst nach einer Aktualisierung von Orca erneut geöffnet werden.",
@@ -3676,15 +3659,6 @@
         "9375620cc3": "Diese Sitzung neu starten, um {{value0}} zu verwenden. Bis dahin bleibt das bisherige Konto aktiv.",
         "6133594b12": "Bisheriges Konto beibehalten"
       },
-      "FirstLaunchBanner": {
-        "b9e1b966c7": "Hinweis verwerfen",
-        "94cc673726": "Bestätigen",
-        "fc5cc29955": "Nicht teilnehmen",
-        "d1deebb050": "Datenschutzerklärung",
-        "958d2cc31b": "Anonyme Zählungen der genutzten Funktionen helfen uns, die weitere Entwicklung zu priorisieren. Keine Dateiinhalte, Prompts, Terminalausgaben oder sonstigen Daten, die Rückschlüsse auf die Person zulassen. Jederzeit unter Einstellungen -> Datenschutz & Telemetrie änderbar.",
-        "9784b4d7bc": "Mitentscheiden, was als Nächstes entwickelt wird",
-        "fcbee32f08": "Telemetriehinweis"
-      },
       "GitHubItemDialog": {
         "refreshTask": "Aufgabe aktualisieren",
         "refreshTaskFailed": "Diese Aufgabe konnte nicht aktualisiert werden. Versuche es erneut.",
@@ -3982,7 +3956,6 @@
         "f9eaa9e12d": "Projekt hinzufügen",
         "6ca6ff404e": "ORCA",
         "520304a067": "Orca-Logo",
-        "c1cf168479": "Ausblenden",
         "00cee697c1": "\"gh auth login\" in einem Terminal ausführen, um das GitHub-Konto zu verbinden.",
         "9f96d018b7": "GitHub CLI ist nicht authentifiziert",
         "73e1ad4282": "Orca verwendet die GitHub CLI (gh), um Pull Requests, Issues und Checks anzuzeigen.",
@@ -3991,9 +3964,6 @@
         "e5b7296d9d": "Git ist nicht installiert",
         "cd21242762": "Zum Einstieg ein Projekt hinzufügen.",
         "9c00bd4adf": "Zum Einstieg einen Arbeitsbereich in der Seitenleiste auswählen.",
-        "0d0ace8861": "Stern auf GitHub vergeben",
-        "ec43b38ba7": "Auf GitHub mit einem Stern markiert",
-        "157bb5ecbb": "GitHub öffnen",
         "preflightDismiss": "Ausblenden",
         "moveUpWorkspace": "Vorherigen Arbeitsbereich auswählen",
         "moveDownWorkspace": "Nächsten Arbeitsbereich auswählen",
@@ -4376,16 +4346,6 @@
         "activitySubagentCount_other": "{{count}} Unteragenten laufen",
         "activityMonitorCount_one": "{{count}} Hintergrundaufgabe wird überwacht",
         "activityMonitorCount_other": "{{count}} Hintergrundaufgaben werden überwacht"
-      },
-      "StarNagCard": {
-        "30c36231c1": "Orca ist Open Source. Wenn es heute hilfreich war, hilft ein Stern auf GitHub anderen Entwicklern, Orca zu finden.",
-        "b5e685e4d9": "Ausblenden",
-        "5f6df21046": "Zufrieden mit Orca?",
-        "2d67b6c849": "Stern auf GitHub vergeben",
-        "af3c9bbb37": "Stern wird vergeben…",
-        "d32015fec7": "Wird geöffnet…",
-        "157bb5ecbb": "GitHub öffnen",
-        "8c967b4d15": "Später"
       },
       "TaskPage": {
         "issueFilterState": "Status",
@@ -6809,7 +6769,7 @@
         "share": {
           "card": {
             "utils": {
-              "19f4b4dc75": "github.com/stablyai/orca",
+              "19f4b4dc75": "github.com/oxwhcul/custom-orca",
               "d864fc5f98": "Ausgabe",
               "5d66fdd7c2": "Eingabe",
               "7080aeaebb": "Denkprozess",
@@ -7071,7 +7031,7 @@
           "66270286ac": "· Ein erneuter Versuch ist sicher möglich.",
           "157de228b4": "Skill prüfen",
           "69236de8d6": "Wird geprüft…",
-          "66cff7a804": "https://app.orca.dev/skills/share/…",
+          "66cff7a804": "orca://skills/share/…",
           "93eb0fe8c7": "Orca-Skill-Link",
           "releaseNotes": "Versionshinweise:",
           "targetHeader": "Installationsziel",
@@ -7806,30 +7766,6 @@
           "notImported": "Nicht importiert",
           "notImportedHint": "Für diese Einstellungen gibt es in Orca keine Entsprechung, sie werden nicht gespeichert."
         },
-        "SidebarFeedbackDialog": {
-          "8bf619e4cf": "Abbrechen",
-          "8de03e23c5": "Nur das eingegebene Feedback senden oder `gh` verbinden, um die GitHub-Identität einzuschließen.",
-          "d20439c560": "GitHub-Identität wird geprüft…",
-          "5b120b9634": "Anonym senden",
-          "c9e5ea0791": "GitHub:",
-          "d46ddd66fc": "Was könnten wir verbessern?",
-          "3460258a54": "Auf X folgen",
-          "26108d3699": "Discord beitreten",
-          "d245c4ef6c": "GitHub-Issues",
-          "9b33530b3d": "Weitere Kontaktmöglichkeiten",
-          "a828fa4aee": "Mitteilen, was funktioniert, was nicht funktioniert oder was Orca als Nächstes können sollte.",
-          "0eb643f07f": "Feedback senden",
-          "60b721e857": "Feedback konnte nicht gesendet werden. Bitte erneut versuchen.",
-          "7a46c228b8": "Danke für das Feedback.",
-          "a2fd890d9e": "Vor dem Senden bitte Feedback eingeben.",
-          "f2e42e1307": "Senden",
-          "69969ba364": "Wird gesendet…",
-          "imageReadFailed": "Die angehängten Bilder konnten nicht gelesen werden. Erneut anhängen.",
-          "attachWhileSending": "Vor dem Anhängen weiterer Bilder warten, bis das aktuelle Feedback vollständig gesendet wurde.",
-          "imagesNotDelivered": "Feedback gesendet, aber die Zustellung der Bilder konnte nicht bestätigt werden.",
-          "imagesRejected": "Feedback gesendet. Die Screenshots waren für den Upload zu groß und wurden nicht beigefügt.",
-          "imagesNotIncluded": "Feedback gesendet. Die Screenshots konnten nicht hochgeladen werden und wurden nicht beigefügt."
-        },
         "SidebarFilter": {
           "e3b3898218": "Projekt hinzufügen",
           "92a23e6d07": "Filter zurücksetzen",
@@ -7886,20 +7822,14 @@
         },
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Orca neu starten",
-          "29c56f30ee": "Nach Updates suchen",
-          "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
-          "5f83d86d92": "Änderungsprotokoll",
-          "cdc87f897e": "Dokumentation",
           "e565171a7c": "Tastenkürzel",
-          "4cf5b868d7": "Feedback senden",
           "a428c25998": "Einstellungen",
           "2991a0106c": "Hilfe",
           "4e8f5710d3": "Orca konnte nicht neu gestartet werden.",
           "5161eef55d": "Orca wird neu gestartet…",
           "f8a2c91d4e": "Meilensteine",
-          "b7e4d2a19c": "Einstieg",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "Einstieg"
         },
         "SidebarToolbar": {
           "87d0064026": "Arbeitsbereichsübersicht in die untere Leiste verschoben",
@@ -8677,12 +8607,6 @@
         "WorktreeDeveloperMenu": {
           "developer": "Entwickler",
           "parkTerminal": "Terminal parken"
-        },
-        "SidebarFeedbackImageAttachments": {
-          "screenshotsHint": "Bis zu {{count}} Screenshots anhängen, insgesamt {{maxSize}}",
-          "attachImages": "Anhängen",
-          "preparing": "Anhänge werden vorbereitet…",
-          "removeImage": "{{fileName}} entfernen"
         },
         "WorkspaceKanbanSearchField": {
           "bdb753c78d": "Keine passenden Arbeitsbereiche",
@@ -9718,10 +9642,6 @@
           "confirm_running_work_close": "Vor dem Schließen aktiver Chats oder Terminals nachfragen",
           "5cb5475664": "Vor dem Schließen angehefteter Tabs nachfragen"
         },
-        "GeneralSupportSection": {
-          "6922c1fa2b": "Orca auf GitHub einen Stern geben",
-          "964acc6bb4": "Stern vergeben"
-        },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "Der Update-Download konnte nicht gestartet werden.",
           "ceb579abaf": "Nach App-Updates suchen und eine neuere Orca-Version installieren.",
@@ -10117,34 +10037,12 @@
         "PrivacyDiagnosticBundleControls": {
           "dc8404a930": "Diagnosedatei erstellen",
           "a5acaffdb6": "Verwerfen",
-          "aca2c8a367": "An den Support senden",
-          "798b6f0be5": "Datei zur Prüfung öffnen",
-          "2ae9a6b63e": "Abschließen",
-          "7f14a1733c": "Gesendete Datei löschen",
-          "2801d4ce22": "Referenz-ID kopieren",
-          "d8be621237": "Zuerst die Datei zur Prüfung öffnen.",
-          "61676df223": "Diagnosedaten gesendet. Diese Referenz-ID an den Support weitergeben: {{value0}}.",
-          "fd7b3891af": "Die Datei zur Prüfung ({{value0}}) wurde geöffnet. Die Datei an den Support senden oder verwerfen.",
-          "62340d4439": "Die Datei zur Prüfung ist bereit ({{value0}}). Öffnen, um den vorgesehenen Inhalt zu prüfen, und anschließend entscheiden, ob sie an den Support gesendet werden soll.",
-          "19ec5e29b3": "Fasst aktuelle App-Aktivitäten und Fehler in einer Datei mit unkenntlich gemachten sensiblen Daten zusammen, die vor dem Senden geprüft werden kann. Erst beim Senden wird die Datei hochgeladen."
+          "798b6f0be5": "Datei zur Prüfung öffnen"
         },
         "PrivacyDiagnosticsSection": {
-          "af2fc82cde": "App-Diagnosedaten an den Support senden",
-          "c18cbe45df": "Gesendete Diagnosedaten gelöscht",
-          "7a4944595b": "Referenz-ID konnte nicht kopiert werden",
-          "13eb2c65a1": "Referenz-ID kopiert",
           "860bca9ec9": "Datei zur Prüfung verworfen",
-          "49fc6c80e8": "Diagnosedaten gesendet",
           "db3228e01a": "Datei zur Prüfung geöffnet",
           "a2b3505c77": "Datei zur Prüfung erstellt"
-        },
-        "PrivacyPane": {
-          "36e0e2e63b": "deaktiviert. Zum erneuten Aktivieren die Variable entfernen und neu starten.",
-          "79a0f3c16c": "Telemetrie ist durch die Umgebungsvariable",
-          "e3970bbbf5": "Telemetrie ist deaktiviert, weil eine CI-Umgebungsvariable gesetzt ist. Die Variable entfernen und neu starten.",
-          "fe904ac984": "Anonyme Nutzungsdaten teilen",
-          "77410e0566": "Datenschutzerklärung",
-          "8bfdd23a88": "Hilft bei der Entscheidung, welche Funktionen als Nächstes entwickelt werden. Orca sendet anonymisierte Zählwerte zur Nutzung von Funktionen und zu auftretenden Fehlern."
         },
         "QuickCommandsList": {
           "noSearchMatches": "Keine Befehle entsprechen dieser Suche."
@@ -11861,13 +11759,6 @@
         },
         "general": {
           "search": {
-            "bdfb6dc21b": "Gefällt mir",
-            "e6b01c8e30": "Rückmeldung",
-            "b65665703a": "Unterstützen",
-            "06ea5a69a6": "github",
-            "e4fb4516d0": "Stern",
-            "e0b8c8bc25": "Das Projekt über die gh-CLI mit einem GitHub-Stern unterstützen.",
-            "36a72f0d9e": "Orca auf GitHub einen Stern geben",
             "95b63edde7": "claude",
             "3462308bd3": "Token",
             "660528b048": "Kosten",
@@ -12354,16 +12245,6 @@
         "privacy": {
           "search": {
             "3922051573": "Daten",
-            "e8bc614a18": "Deaktivieren",
-            "d8191ae5ca": "Umgebungsvariable",
-            "94e04427f6": "env",
-            "664f1a8984": "Kontinuierliche Integration",
-            "5854a5c752": "CI",
-            "69637f4dc4": "orca_telemetry_disabled",
-            "058550f6bc": "do_not_track",
-            "83a6cd79b3": "Nicht verfolgen",
-            "f7a2d9f137": "Umgebungsvariablen, die die Übertragung von Telemetriedaten deaktivieren.",
-            "e058a3c98d": "Telemetrie-Umgebungsvariablen",
             "1686c07fee": "Support",
             "c0494ff48a": "Diagnose",
             "8b08f32366": "App-Diagnose und Einstellungen zum Teilen von Daten mit dem Support.",
@@ -12374,13 +12255,11 @@
             "b021b9cb81": "Anonym",
             "79c319948b": "Nutzung",
             "77d3180def": "Telemetrie",
-            "b707cc3981": "Zur Verbesserung von Orca anonyme Ereignisse zur Funktionsnutzung senden.",
             "2b5a5c312f": "posthog",
             "4104f6f0f3": "Analyse",
             "10124159f1": "Datenschutz",
             "aa3b794c17": "Anonyme Produktnutzungsdaten, Diagnosen und Telemetrie-Einstellungen.",
-            "a966af0840": "Datenschutz & Telemetrie",
-            "6776226be7": "Anonyme Nutzungsdaten teilen"
+            "a966af0840": "Datenschutz & Telemetrie"
           }
         },
         "quick": {
@@ -18937,32 +18816,15 @@
         "report": {
           "CrashReportDialog": {
             "835037edc9": "Orca",
-            "8e24fe4f75": "Absturzbericht gesendet.",
             "8b8473c544": "Absturzbericht kopiert.",
-            "765591798d": "Es wird nach Absturzberichten gesucht…",
-            "ead6fc0510": "Es wurde kein automatischer Absturzbericht erfasst. Details können dennoch gesendet und aktuelle Diagnoseprotokolle beigefügt werden, sofern verfügbar."
-          },
-          "submit": {
-            "notice": {
-              "unknownError": "Die Anfrage zum Absturzbericht ist fehlgeschlagen, bevor ein Grund zurückgegeben wurde.",
-              "ticketUploaded": "Diagnoseticket {{value0}} wurde hochgeladen, aber nicht verknüpft.",
-              "uncheckDiagnostics": "„Aktuelle Diagnoseprotokolle anhängen“ deaktivieren und erneut versuchen oder die Details kopieren.",
-              "checkConnection": "Verbindung prüfen und erneut versuchen oder die Details kopieren.",
-              "notSent": "Absturzbericht wurde nicht gesendet",
-              "copyDetails": "Details kopieren",
-              "sentWithoutDiagnostics": "Absturzbericht ohne Diagnoseprotokolle gesendet",
-              "diagnosticsReason": "Diagnoseprotokolle wurden nicht angehängt: {{value0}}"
-            }
+            "765591798d": "Es wird nach Absturzberichten gesucht…"
           },
           "copy": {
             "copyFailed": "Die Details des Absturzberichts konnten nicht kopiert werden."
           },
           "CrashReportDialogSurface": {
-            "reportTitle": "Absturz melden",
             "uiErrorTitle": "In Orca ist ein behebbarer Fehler der Benutzeroberfläche aufgetreten",
             "closedTitle": "Orca wurde unerwartet geschlossen",
-            "reportDescription": "Datenschutzfreundlichen Absturzbericht senden. Aktuelle bereinigte Diagnoseprotokolle werden beigefügt, sofern verfügbar.",
-            "uiErrorDescription": "Datenschutzfreundlichen Diagnosebericht senden, um den Fehler im betroffenen Bereich der Benutzeroberfläche besser zu verstehen.",
             "reportNotesPlaceholder": "Optional: Was ist passiert?",
             "uiErrorNotesPlaceholder": "Optional: Welche Aktionen wurden vor diesem Fehler in der Benutzeroberfläche ausgeführt?",
             "renderError": "React-Renderfehler",
@@ -20365,22 +20227,6 @@
       },
       "ShortcutKeyCombo": {
         "07eb4985a1": "{{value0}} zweimal drücken"
-      },
-      "star": {
-        "nag": {
-          "StarNagToastHost": {
-            "starredThanks": "Stern vergeben — vielen Dank!",
-            "githubOpened": "GitHub geöffnet",
-            "opening": "Wird geöffnet…",
-            "starring": "Stern wird vergeben…",
-            "openGithub": "GitHub öffnen",
-            "starOnGithub": "Stern auf GitHub vergeben",
-            "onboardingCompleted": "Einführung abgeschlossen!",
-            "body": "Wenn dir Orca bisher gefällt, hilft ein Stern auf GitHub anderen Entwicklern, die App zu entdecken.",
-            "dismiss": "Ausblenden",
-            "later": "Später"
-          }
-        }
       },
       "nativeChat": {
         "contextMenu": {
@@ -24585,7 +24431,6 @@
     "crash": {
       "report": {
         "CrashReportDialogSurface": {
-          "closedSummary": "Sende einen datenschutzfreundlichen Bericht, damit wir das beheben können.",
           "closedNotesQuestion": "Was hast du gerade gemacht? (optional)"
         }
       }
@@ -30203,7 +30048,7 @@
         "origin": "Aus dem Link von {{who}}",
         "originAnonymous": "Aus einem geteilten Link",
         "back": "Zurück",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…"
+        "linkPlaceholder": "orca://bots/share/…"
       },
       "review": {
         "reviewAgain": "Erneut überprüfen",
@@ -30926,23 +30771,18 @@
   },
   "crashReport": {
     "freeze": {
-      "attachmentsOmitted": "Der gespeicherte Freeze-Bericht und die Diagnoseprotokolle wurden nicht angehängt: {{value0}}",
-      "description": "Sende den gespeicherten Freeze-Bericht, damit wir verstehen, was passiert ist.",
-      "notSent": "Freeze-Bericht wurde nicht gesendet",
       "notes": "Optional: Was hast du gemacht, bevor Orca eingefroren ist?",
-      "sent": "Freeze-Bericht gesendet.",
-      "sentWithoutAttachments": "Details ohne den gespeicherten Freeze-Bericht oder Diagnoseprotokolle gesendet",
-      "summary": "Orca reagiert nicht mehr",
-      "title": "Einfrieren melden",
-      "includeRedacted": "Gespeicherten Freeze-Bericht und aktuelle Protokolle anhängen (bereinigt)",
-      "uncheckAttachments": "Uncheck \"Include the saved freeze report and recent logs (redacted)\" and try again, or copy the details."
+      "summary": "Orca reagiert nicht mehr"
     },
-    "includeRecentLogsRedacted": "Aktuelle Protokolle anhängen (bereinigt)",
     "details": "Details",
     "copyDetails": "Details kopieren",
-    "dontSend": "Nicht senden",
-    "sending": "Wird gesendet…",
-    "sendReport": "Bericht senden"
+    "local": {
+      "close": "Schließen",
+      "description": "Absturzdetails bleiben auf diesem Computer. Kopiere sie, wenn du sie teilen möchtest.",
+      "freezeTitle": "Orca reagiert nicht mehr",
+      "noReport": "Es wurde kein automatischer Absturzbericht erfasst.",
+      "title": "Absturzdetails"
+    }
   },
   "tabBar": {
     "createRow": {
@@ -31025,7 +30865,7 @@
     "suggestionInstall": "Installieren",
     "suggestionUse": "Verwenden",
     "browseOnline": "Durchsuchen",
-    "browseOnlineLabel": "Community-Übersetzungen auf orca.dev durchsuchen (öffnet sich im Browser)"
+    "browseOnlineLabel": "Community-Übersetzungen durchsuchen (öffnet sich im Browser)"
   },
   "agentCliUpdate": {
     "updating": "Wird aktualisiert…",

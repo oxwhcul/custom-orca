@@ -10,12 +10,6 @@ import { openHelpLink } from './help-link-open'
 import type { HelpMenuDividers, SetupMilestones } from './help-menu-controller'
 
 const GITHUB_URL = 'https://github.com/oxwhcul/custom-orca'
-const NO_UPDATE_CHECK_MODIFIERS = {
-  altKey: false,
-  ctrlKey: false,
-  metaKey: false,
-  shiftKey: false
-}
 
 function ExternalMenuItem({
   label,

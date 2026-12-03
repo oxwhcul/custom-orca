@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from 'vitest'
 import { installFakeAppEnvironment } from '../../../../config/scripts/test-runtime/environment/vitest-host-ports-setup'
 import type { RuntimeStore } from '../construction/runtime-store-contract'
 import { invalidateAuthorizedRootsCache } from '../../ipc/worktrees/removal/registered-worktree-roots-cache'
-import { resolveRuntimeAuthorizedPath } from './chat-scratch-file-root'
+import { authorizeRuntimePathAsync, resolveRuntimeAuthorizedPath } from './chat-scratch-file-root'
 
 let base: string
 let home: string
@@ -45,10 +45,13 @@ afterEach(async () => {
   await rm(base, { recursive: true, force: true })
 })
 
-describe('runtime file authorization for the floating workspace', () => {
+describe.each([
+  { name: 'resolveRuntimeAuthorizedPath', authorize: resolveRuntimeAuthorizedPath },
+  { name: 'authorizeRuntimePathAsync', authorize: authorizeRuntimePathAsync }
+])('$name for the floating workspace', ({ authorize }) => {
   it('authorizes files in a trusted floating cwd', async () => {
     const store = storeWithFloatingCwd(project, [project])
-    await expect(resolveRuntimeAuthorizedPath(join(project, 'index.html'), store)).resolves.toBe(
+    await expect(authorize(join(project, 'index.html'), store)).resolves.toBe(
       join(project, 'index.html')
     )
   })
@@ -59,18 +62,16 @@ describe('runtime file authorization for the floating workspace', () => {
     await mkdir(app, { recursive: true })
     await writeFile(join(app, 'index.html'), 'x')
     const store = storeWithFloatingCwd('~/projects/my-app', [app])
-    await expect(resolveRuntimeAuthorizedPath(join(app, 'index.html'), store)).resolves.toBe(
-      join(app, 'index.html')
-    )
+    await expect(authorize(join(app, 'index.html'), store)).resolves.toBe(join(app, 'index.html'))
   })
 
   it('does not authorize an untrusted floating cwd or the home default', async () => {
     await expect(
-      resolveRuntimeAuthorizedPath(join(project, 'index.html'), storeWithFloatingCwd(project, []))
+      authorize(join(project, 'index.html'), storeWithFloatingCwd(project, []))
     ).rejects.toThrow(/outside allowed directories/)
     for (const cwd of ['', '~']) {
       await expect(
-        resolveRuntimeAuthorizedPath(join(home, 'secret.txt'), storeWithFloatingCwd(cwd, []))
+        authorize(join(home, 'secret.txt'), storeWithFloatingCwd(cwd, []))
       ).rejects.toThrow(/outside allowed directories/)
     }
   })
@@ -78,11 +79,11 @@ describe('runtime file authorization for the floating workspace', () => {
   it('authorizes an explicitly trusted home, but never a folder above it', async () => {
     for (const cwd of [home, '~']) {
       await expect(
-        resolveRuntimeAuthorizedPath(join(home, 'secret.txt'), storeWithFloatingCwd(cwd, [home]))
+        authorize(join(home, 'secret.txt'), storeWithFloatingCwd(cwd, [home]))
       ).resolves.toBe(join(home, 'secret.txt'))
     }
     await expect(
-      resolveRuntimeAuthorizedPath(join(home, 'secret.txt'), storeWithFloatingCwd(base, [base]))
+      authorize(join(home, 'secret.txt'), storeWithFloatingCwd(base, [base]))
     ).rejects.toThrow(/outside allowed directories/)
   })
 
@@ -93,9 +94,7 @@ describe('runtime file authorization for the floating workspace', () => {
       getPath: (name) => (name === 'home' ? linkedHome : join(base, 'user-data'))
     })
     const store = storeWithFloatingCwd('~', [home])
-    await expect(resolveRuntimeAuthorizedPath(join(home, 'secret.txt'), store)).resolves.toBe(
-      join(home, 'secret.txt')
-    )
+    await expect(authorize(join(home, 'secret.txt'), store)).resolves.toBe(join(home, 'secret.txt'))
   })
 
   // Byte-exact names (ext4) let an NFC root be swapped for a link to a distinct NFD-named folder.
@@ -110,9 +109,9 @@ describe('runtime file authorization for the floating workspace', () => {
       const store = storeWithFloatingCwd(approved, [approved])
       await rm(approved, { recursive: true })
       await symlink(lookalike, approved, 'dir')
-      await expect(
-        resolveRuntimeAuthorizedPath(join(lookalike, 'index.html'), store)
-      ).rejects.toThrow(/outside allowed directories/)
+      await expect(authorize(join(lookalike, 'index.html'), store)).rejects.toThrow(
+        /outside allowed directories/
+      )
     }
   )
 
@@ -121,7 +120,7 @@ describe('runtime file authorization for the floating workspace', () => {
     await rename(project, elsewhere)
     await symlink(elsewhere, project, process.platform === 'win32' ? 'junction' : 'dir')
     const store = storeWithFloatingCwd(project, [project])
-    await expect(resolveRuntimeAuthorizedPath(join(project, 'index.html'), store)).rejects.toThrow(
+    await expect(authorize(join(project, 'index.html'), store)).rejects.toThrow(
       /outside allowed directories/
     )
   })

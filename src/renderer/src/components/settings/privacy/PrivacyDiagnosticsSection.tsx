@@ -19,7 +19,6 @@ export function PrivacyDiagnosticsSection(): React.JSX.Element {
   const t = useTranslate()
   const [status, setStatus] = useState<DiagnosticsStatusPayload | null>(null)
   const [bundle, setBundle] = useState<DiagnosticsBundlePayload | null>(null)
-  const [previewOpened, setPreviewOpened] = useState(false)
   const [collecting, setCollecting] = useState(false)
   const [openingPreview, setOpeningPreview] = useState(false)
   const [discarding, setDiscarding] = useState(false)
@@ -62,7 +61,6 @@ export function PrivacyDiagnosticsSection(): React.JSX.Element {
       // Update retained preview IDs at mutation sites; unmount cleanup can precede passive ref mirrors.
       activeBundleSubmissionIdRef.current = nextBundle.bundleSubmissionId
       setBundle(nextBundle)
-      setPreviewOpened(false)
       toast.success(
         translate(
           'auto.components.settings.PrivacyDiagnosticsSection.a2b3505c77',
@@ -95,7 +93,6 @@ export function PrivacyDiagnosticsSection(): React.JSX.Element {
       if (!mountedRef.current) {
         return
       }
-      setPreviewOpened(true)
       toast.success(
         translate(
           'auto.components.settings.PrivacyDiagnosticsSection.db3228e01a',
@@ -130,7 +127,6 @@ export function PrivacyDiagnosticsSection(): React.JSX.Element {
       }
       activeBundleSubmissionIdRef.current = null
       setBundle(null)
-      setPreviewOpened(false)
       toast.success(
         translate(
           'auto.components.settings.PrivacyDiagnosticsSection.860bca9ec9',
@@ -166,7 +162,6 @@ export function PrivacyDiagnosticsSection(): React.JSX.Element {
         <PrivacyDiagnosticBundleControls
           status={status}
           bundle={bundle}
-          previewOpened={previewOpened}
           collecting={collecting}
           openingPreview={openingPreview}
           discarding={discarding}

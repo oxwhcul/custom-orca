@@ -24,9 +24,7 @@
     "aboutScreen": {
       "title": "About",
       "tagline": "Open-source agent IDE for 100x builders",
-      "website": "Orca website",
       "sourceCode": "Orca source code",
-      "socialProfile": "Orca on X",
       "openLinkFailed": "Could not open the link. Try again."
     },
     "appUpdateSettingsRows": {
@@ -749,6 +747,9 @@
       "failed": "Showed the failure screen.",
       "waiting": "Waited for the host.",
       "offeredGeneration": " (generation {{generation}})"
+    },
+    "submission": {
+      "disabled": "Sending diagnostics is disabled in this build."
     }
   },
   "dictation": {
@@ -7652,7 +7653,7 @@
         "originAnonymous": "From a shared link",
         "back": "Back",
         "continue": "Continue",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…",
+        "linkPlaceholder": "orca://bots/share/…",
         "link": "Link",
         "paste": "Paste",
         "have": "You already have this bot",

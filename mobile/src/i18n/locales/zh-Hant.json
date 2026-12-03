@@ -2188,6 +2188,9 @@
         "pageRouteGrantMissing": "此畫面需要較新版的應用程式",
         "pageRouteUnlisted": "主機的工作區未包含此畫面"
       }
+    },
+    "submission": {
+      "disabled": "此建置版本已停用傳送診斷資訊。"
     }
   },
   "dictation": {
@@ -4145,11 +4148,9 @@
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "無法開啟連結，請再試一次。",
-      "socialProfile": "Orca 的 X 帳號",
       "sourceCode": "Orca 原始碼",
       "tagline": "助開發者發揮 100 倍效率的開源代理程式 IDE",
-      "title": "關於",
-      "website": "Orca 網站"
+      "title": "關於"
     },
     "appUpdateSettingsRows": {
       "checkFailed": "無法檢查",
@@ -7778,7 +7779,7 @@
         "originAnonymous": "來自共用連結",
         "back": "返回",
         "continue": "繼續",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…",
+        "linkPlaceholder": "orca://bots/share/…",
         "link": "連結",
         "paste": "貼上",
         "have": "你已擁有此機器人",

@@ -8,7 +8,10 @@ import {
 import { isENOENT } from '../../filesystem/local-file-io/filesystem-path-containment'
 import { nativeChatScratchRootFor } from '../../native-chat/conversation-files/native-chat-scratch-folder'
 import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-paths'
-import { getFloatingWorkspaceFileRoots } from '../../ipc/worktrees/floating-workspace-directory'
+import {
+  getFloatingWorkspaceFileRoots,
+  getFloatingWorkspaceFileRootsWithoutBlocking
+} from '../../ipc/worktrees/floating-workspace-directory'
 
 const PATH_SELECTOR_PREFIX = 'path:'
 const SCRATCH_FOLDER_NAME = /^[0-9a-f]{32}$/
@@ -17,17 +20,33 @@ function chatScratchRoot(): string {
   return nativeChatScratchRootFor(getProfileUserDataPath())
 }
 
-export function resolveRuntimeAuthorizedPath(
+function resolveWithRuntimeRoots(
   targetPath: string,
   store: RuntimeStore,
-  options: ResolveAuthorizedPathOptions = {}
+  floating: ReturnType<typeof getFloatingWorkspaceFileRoots>,
+  options: ResolveAuthorizedPathOptions
 ): Promise<string> {
-  const floating = getFloatingWorkspaceFileRoots(store)
   return resolveAuthorizedPath(targetPath, store, {
     ...options,
     extraRoots: [chatScratchRoot(), ...floating.extraRoots],
     exactRoots: floating.exactRoots
   })
+}
+
+export function resolveRuntimeAuthorizedPath(
+  targetPath: string,
+  store: RuntimeStore,
+  options: ResolveAuthorizedPathOptions = {}
+): Promise<string> {
+  return resolveWithRuntimeRoots(targetPath, store, getFloatingWorkspaceFileRoots(store), options)
+}
+
+export async function authorizeRuntimePathAsync(
+  targetPath: string,
+  store: RuntimeStore
+): Promise<string> {
+  const floating = await getFloatingWorkspaceFileRootsWithoutBlocking(store)
+  return resolveWithRuntimeRoots(targetPath, store, floating, {})
 }
 
 export function isChatScratchWorktreeId(worktreeId: string): boolean {

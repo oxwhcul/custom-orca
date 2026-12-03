@@ -31,7 +31,6 @@ export default function AboutScreen({
   children?: ReactNode
 }) {
   const t = useMobileTranslation()
-  const colors = useMobileColors()
   const styles = useThemedStyles(stylesSheet)
   const [error, setError] = useState(false)
   const openLink = (url: string) => {

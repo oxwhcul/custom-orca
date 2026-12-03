@@ -1,4 +1,5 @@
 import { clampUtf8TextPrefix } from '../../../src/shared/text/utf8-byte-limits'
+import { translate } from '../i18n/mobile-i18n'
 
 const MAX_SUBMISSION_BYTES = 64 * 1024
 
@@ -14,7 +15,13 @@ export type ConnectionDiagnosticsSubmissionResult = { ok: true } | { ok: false; 
 export async function submitConnectionDiagnostics(
   _submission: ConnectionDiagnosticsSubmission
 ): Promise<ConnectionDiagnosticsSubmissionResult> {
-  return { ok: false, error: 'Sending diagnostics is disabled in this build.' }
+  return {
+    ok: false,
+    error: translate(
+      'diagnostics.submission.disabled',
+      'Sending diagnostics is disabled in this build.'
+    )
+  }
 }
 
 export function boundConnectionDiagnosticsReport(

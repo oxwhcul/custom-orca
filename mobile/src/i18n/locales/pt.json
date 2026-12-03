@@ -2251,6 +2251,9 @@
         "pageRouteGrantMissing": "esta tela requer uma versão mais recente do app",
         "pageRouteUnlisted": "o espaço de trabalho do host não inclui esta tela"
       }
+    },
+    "submission": {
+      "disabled": "O envio de diagnósticos está desativado neste build."
     }
   },
   "dictation": {
@@ -4280,11 +4283,9 @@
   "settings": {
     "aboutScreen": {
       "openLinkFailed": "Não foi possível abrir o link. Tente novamente.",
-      "socialProfile": "Orca no X",
       "sourceCode": "Código-fonte do Orca",
       "tagline": "IDE de código aberto com agentes para quem cria 100x mais",
-      "title": "Sobre",
-      "website": "Site do Orca"
+      "title": "Sobre"
     },
     "appUpdateSettingsRows": {
       "checkFailed": "Falha ao verificar",
@@ -7796,7 +7797,7 @@
         "originAnonymous": "De um link compartilhado",
         "back": "Voltar",
         "continue": "Continuar",
-        "linkPlaceholder": "https://app.orca.dev/bots/share/…",
+        "linkPlaceholder": "orca://bots/share/…",
         "link": "Link",
         "paste": "Colar",
         "have": "Você já tem este bot",
