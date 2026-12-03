@@ -10,7 +10,7 @@ function installLayout(directory: string): string {
   mkdirSync(join(directory, 'locales'), { recursive: true })
   mkdirSync(join(directory, 'resources'), { recursive: true })
   writeFileSync(join(directory, 'Orca.exe'), '')
-  writeFileSync(join(directory, 'Uninstall Orca.exe'), '')
+  writeFileSync(join(directory, 'Uninstall Custom Orca.exe'), '')
   return directory
 }
 

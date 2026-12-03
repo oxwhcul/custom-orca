@@ -86,9 +86,12 @@ it('sends a run prompt kept at restart once, straight from a cold start', async 
     sendRunPromptKeptAtRestart(runtime, run, live)
   ])
   await sendRunPromptKeptAtRestart(runtime, run, live)
-  expect(await chat.submission(messageId)).toMatchObject({ rejection: { kind: 'hostRestarted' } })
+  // The resent prompt's turn is still starting, so a history read can refuse as retryable.
+  await vi.waitFor(async () => {
+    expect(await chat.submission(messageId)).toMatchObject({ rejection: { kind: 'hostRestarted' } })
+    expect(await chat.drafts()).toEqual([])
+  })
   expect(await sendsOf(chat)).toHaveLength(1)
-  expect(await chat.drafts()).toEqual([])
 })
 
 it('never sends a kept prompt once Orca is quitting', async () => {

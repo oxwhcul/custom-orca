@@ -1,7 +1,7 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import type { OrcaCloudCapabilities } from '../../../shared/orca-profiles/orca-cloud-capabilities'
 import type { OrcaCloudSession } from '../cloud-session/profile-cloud-session-store'
-import { getOrcaCloudAuthConfig } from './profile-cloud-auth-config'
+import type { OrcaCloudAuthConfig } from './profile-cloud-auth-config'
 import {
   refreshOrcaCloudCapabilities,
   refreshOrcaCloudSession,
@@ -18,15 +18,24 @@ vi.mock('../../plugins/catalog/required-plugin-failures', () => ({
 
 afterEach(() => vi.unstubAllGlobals())
 
-it('keeps device data off authorization requests and only uploads after fresh opt-in', async () => {
-  const configState = getOrcaCloudAuthConfig(
-    { ORCA_CLOUD_API_URL: 'https://auth.example.test', ORCA_CLOUD_CLIENT_ID: 'orca-desktop' },
-    false
-  )
-  if (!configState.configured) {
-    throw new Error('Missing fixture config')
-  }
-  const { config } = configState
+// The build cannot configure Orca Cloud, so the client is driven with a hand-built config.
+const config: OrcaCloudAuthConfig = {
+  apiBaseUrl: 'https://auth.example.test',
+  authorizeEndpoint: 'https://auth.example.test/authorize',
+  sessionEndpoint: 'https://auth.example.test/session',
+  refreshEndpoint: 'https://auth.example.test/refresh',
+  capabilitiesEndpoint: 'https://auth.example.test/capabilities',
+  profileEndpoint: 'https://auth.example.test/profile',
+  orgEndpoint: 'https://auth.example.test/org',
+  logoutEndpoint: 'https://auth.example.test/logout',
+  relayTokenEndpoint: 'https://auth.example.test/relay-token',
+  connectorTokenEndpoint: 'https://auth.example.test/connector-token',
+  relayDirectorUrl: 'https://relay.example.test',
+  clientId: 'orca-desktop',
+  scope: 'openid'
+}
+
+it('never sends device data, even when a team opts in to reporting', async () => {
   const optedIn: OrcaCloudCapabilities = {
     flags: { team_settings: true, 'desktop.deviceReporting': true },
     refreshedAt: 1,
@@ -59,20 +68,15 @@ it('keeps device data off authorization requests and only uploads after fresh op
   capabilities = { ...optedIn, flags: { team_settings: true } }
   const legacy = await refreshOrcaCloudCapabilities(config, session)
   await uploadDesktopReportAfterCapabilityRefresh(config, session, legacy.capabilities)
-  expect(sent).toHaveLength(5)
+
+  capabilities = optedIn
+  const fresh = await refreshOrcaCloudCapabilities(config, session)
+  await uploadDesktopReportAfterCapabilityRefresh(config, session, fresh.capabilities)
+  // One request per refresh; no report upload follows any of them.
+  expect(sent).toHaveLength(6)
   for (const headers of sent) {
     expect(headers.has('x-orca-client')).toBe(false)
     expect(headers.has('x-orca-app-version')).toBe(false)
     expect(headers.has('x-orca-required-plugin-failures')).toBe(false)
   }
-
-  capabilities = optedIn
-  const fresh = await refreshOrcaCloudCapabilities(config, session)
-  await uploadDesktopReportAfterCapabilityRefresh(config, session, fresh.capabilities)
-  expect(sent).toHaveLength(7)
-  const [authorizationCheck, report] = sent.slice(5)
-  expect(authorizationCheck?.has('x-orca-client')).toBe(false)
-  expect(report?.get('x-orca-client')).toMatch(/^v=4\.2\.0; os=/)
-  expect(report?.get('x-orca-required-plugin-failures')).toBe('acme.theme')
-  expect(report?.get('authorization')).toBe('Bearer fixture-access')
 })

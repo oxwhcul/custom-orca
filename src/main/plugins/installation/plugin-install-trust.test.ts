@@ -39,7 +39,7 @@ afterEach(async () => {
 })
 
 describe('plugin install trust', () => {
-  const official = 'https://github.com/stablyai/orca-plugins.git'
+  const official = 'https://github.com/oxwhcul/orca-plugins.git'
   const marketplace = (url: string, plugin: string): PluginInstallSource => ({
     kind: 'marketplace',
     marketplace: { url, ref: 'main', resolvedCommit: 'a'.repeat(40) },
@@ -60,6 +60,14 @@ describe('plugin install trust', () => {
       'stablyai.orca-secrets',
       marketplace(
         'https://github.com/acme/plugins.git',
+        'https://github.com/stablyai/orca-secrets.git'
+      ),
+      false
+    ],
+    [
+      'stablyai.orca-secrets',
+      marketplace(
+        'https://github.com/stablyai/orca-plugins.git',
         'https://github.com/stablyai/orca-secrets.git'
       ),
       false

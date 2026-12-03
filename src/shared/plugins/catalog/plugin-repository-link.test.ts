@@ -9,7 +9,7 @@ describe('pluginInstallTrustee', () => {
       pluginInstallTrustee({
         url: MIRROR_URL,
         publisher: 'harsh97',
-        catalogUrl: 'https://github.com/stablyai/orca-community-plugins.git'
+        catalogUrl: 'https://github.com/oxwhcul/orca-community-plugins.git'
       })
     ).toBe('harsh97')
   })
@@ -29,7 +29,7 @@ describe('pluginInstallTrustee', () => {
       pluginInstallTrustee({
         url: 'git@github.com:mallory/plugin.git',
         publisher: 'harsh97',
-        catalogUrl: 'https://github.com/stablyai/orca-community-plugins.git'
+        catalogUrl: 'https://github.com/oxwhcul/orca-community-plugins.git'
       })
     ).toBe('mallory')
   })

@@ -36,7 +36,7 @@ import { streamAndHashDownload } from './orcad-release-stream'
 const digest = '2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824'
 const asset = 'orca-server-linux-x64.tar.gz'
 const manifest = 'orca-server-sha256sums.txt'
-const publishedReleaseUrl = 'https://github.com/stablyai/orca/releases'
+const publishedReleaseUrl = 'https://github.com/oxwhcul/custom-orca/releases'
 const servers: Server[] = []
 const tempDirs: string[] = []
 
@@ -407,15 +407,30 @@ describe('orcad release source', () => {
     }
   )
 
+  it.each([undefined, 'v1.4.300'])(
+    'never contacts the published releases for a server update (target %s)',
+    async (targetTag) => {
+      vi.stubEnv('ORCA_E2E_USER_DATA_DIR', undefined)
+      const fetcher = vi.fn<typeof fetch>()
+      await expect(resolveOrcadReleaseTarget({ arch: 'x64', targetTag, fetcher })).resolves.toEqual(
+        { available: false, reason: 'not-published' }
+      )
+      expect(fetcher).not.toHaveBeenCalled()
+    }
+  )
+
   it('selects the latest tag only from the configured release page', async () => {
+    vi.stubEnv('ORCA_E2E_USER_DATA_DIR', await makeTempDir())
+    const baseUrlOverride = 'http://127.0.0.1:8080'
     await expect(
       resolveOrcadReleaseTarget({
         arch: 'x64',
+        baseUrlOverride,
         fetcher: async (url) =>
-          String(url) === `${publishedReleaseUrl}/latest`
+          String(url) === `${baseUrlOverride}/latest`
             ? new Response(null, {
                 status: 302,
-                headers: { location: 'https://github.com/other/repo/releases/tag/v1.4.300' }
+                headers: { location: `${baseUrlOverride}/other/tag/v1.4.300` }
               })
             : new Response()
       })
@@ -466,10 +481,12 @@ describe('orcad release source', () => {
         cancelled = true
       }
     })
+    vi.stubEnv('ORCA_E2E_USER_DATA_DIR', await makeTempDir())
     await expect(
       resolveOrcadReleaseTarget({
         arch: 'x64',
         targetTag: 'v1.4.300',
+        baseUrlOverride: 'http://127.0.0.1:8080',
         fetcher: async () => new Response(body)
       })
     ).rejects.toThrow(/65536 byte limit/)

@@ -2,17 +2,15 @@ import { describe, expect, it } from 'vitest'
 import { normalizePrivilegedExternalUrl } from './privileged-window-navigation'
 
 describe('normalizePrivilegedExternalUrl', () => {
-  it('allows exact Orca support mailto and safe http(s) URLs', () => {
-    expect(normalizePrivilegedExternalUrl('mailto:help@stably.ai')).toBe('mailto:help@stably.ai')
-    expect(normalizePrivilegedExternalUrl('  MAILTO:Help@Stably.ai  ')).toBe(
-      'MAILTO:Help@Stably.ai'
-    )
+  it('allows safe http(s) URLs', () => {
     expect(normalizePrivilegedExternalUrl('https://console.onorca.dev')).toBe(
       'https://console.onorca.dev/'
     )
   })
 
-  it('rejects arbitrary mailto recipients, query headers, and non-http schemes', () => {
+  it('rejects every mailto recipient, query headers, and non-http schemes', () => {
+    expect(normalizePrivilegedExternalUrl('mailto:help@stably.ai')).toBeNull()
+    expect(normalizePrivilegedExternalUrl('  MAILTO:Help@Stably.ai  ')).toBeNull()
     expect(
       normalizePrivilegedExternalUrl('mailto:help@stably.ai?body=hello&attach=/etc/passwd')
     ).toBeNull()
