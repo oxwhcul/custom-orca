@@ -105,7 +105,8 @@ export function ConnectionDiagnosticsView({
           { state: stateLabel(t, state), attempts: reconnectAttempts }
         )
       : stateLabel(t, state)
-  const canSend = diagnosis?.reportability === 'orca-relay'
+  // Report submission is disabled in this build; the log can still be copied.
+  const canSend: boolean = false
   return (
     <View style={[settingsScreenStyles.container, { paddingTop: insets.top }]}>
       <SettingsNavBar

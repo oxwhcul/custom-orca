@@ -7,7 +7,6 @@
   "execution": "data",
   "description": "Unofficial ports of VS Code's default color themes: Dark Modern, Light Modern, Dark+ and Light+.",
   "license": "MIT",
-  "repository": "https://github.com/stablyai/orca-plugins/tree/main/plugins/vscode-default-themes",
   "engines": {
     "orca": ">=1.4.245"
   },

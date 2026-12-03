@@ -126,7 +126,7 @@ export function orcadServeProcessSpec(
   }
 }
 
-/** Electron serve binds every interface (`exposeNetworkByDefault`); orcad does it on request. */
+/** Both Electron serve and orcad default to loopback (127.0.0.1); expose wider only on explicit --bind. */
 export function serveWithOrcad(
   selection: Extract<ServeRuntimeSelection, { kind: 'orcad' }>,
   args: ServeOrcaAppArgs,

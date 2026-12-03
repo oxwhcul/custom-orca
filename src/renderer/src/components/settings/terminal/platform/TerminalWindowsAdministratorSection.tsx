@@ -204,7 +204,7 @@ export function TerminalWindowsAdministratorSection(): React.JSX.Element {
                   variant="link-muted"
                   size="inline"
                   onClick={(event) =>
-                    openAppHttpLink('https://orca.dev/docs/terminal#windows-administrator-mode', {
+                    openAppHttpLink('https://github.com/oxwhcul/custom-orca#readme', {
                       event
                     })
                   }

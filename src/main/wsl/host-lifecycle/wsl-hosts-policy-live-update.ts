@@ -75,7 +75,8 @@ export function startWslHostsPolicyLiveUpdates(): void {
   const updater = new WslHostsPolicyLiveUpdater({
     userDataPath: environment.getPath('userData'),
     appVersion: environment.getVersion(),
-    isPackaged: environment.isPackaged(),
+    // This build never downloads remote policies.
+    isPackaged: false,
     fetch: (url, init) => getMainHttpClient().fetch(url, init),
     onBlock: noteWslHostsLivePolicyBlock
   })

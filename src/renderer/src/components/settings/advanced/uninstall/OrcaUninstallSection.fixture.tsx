@@ -71,7 +71,7 @@ function makePlan(
       detail: null
     },
     backgroundService: {
-      location: 'launchd · com.stablyai.orca.serve',
+      location: 'launchd · com.oxwhcul.customorca.serve',
       state: state('service'),
       detail: null
     },

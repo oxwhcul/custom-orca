@@ -64,20 +64,7 @@ const NON_UNIT_TEST_RUNNERS = [
       "'src/**/*.test.ts', 'src/**/*.test.tsx', 'scripts/**/*.test.ts'"
     ]
   },
-  ...['push', 'relay'].map((app) => ({
-    name: `cloud ${app}`,
-    include: [`cloud/apps/${app}/src/**/*.test.ts`],
-    sources: [`cloud/apps/${app}/vitest.config.ts`],
-    mirrors: ["include: ['src/**/*.test.ts']"]
-  })),
-  ...['relay-edge', 'connector-wake'].map((app) => ({
-    name: `cloud ${app}`,
-    include: [`cloud/apps/${app}/test/**/*.test.ts`],
-    sources: [`cloud/apps/${app}/vitest.config.ts`],
-    mirrors: ["include: ['test/**/*.test.ts']"]
-  })),
   ...[
-    'cloud/apps/relay-ingress',
     'cloud/packages/cloud-database',
     'cloud/packages/connector-contract',
     'cloud/packages/postgres-schema',
@@ -96,12 +83,13 @@ const DEDICATED_UNIT_FILES = UNIT_EXCLUDE.filter((glob) => !defaultExclude.inclu
 export const TEST_RUNNERS = [
   { name: 'unit (config/vitest.config.ts)', include: UNIT_INCLUDE, exclude: UNIT_EXCLUDE },
   {
-    // Why mirrors: an UNIT_EXCLUDE entry no workflow names would otherwise leave CI silently.
-    name: 'dedicated unit jobs (UNIT_EXCLUDE)',
+    // Manual: these need release tags, which this repository does not have.
+    name: 'cross-version wire (pnpm exec vitest run --config config/vitest.config.ts)',
+    manual: true,
     include: DEDICATED_UNIT_FILES,
-    // Those jobs run config/vitest.config.ts, so a file there still needs a UNIT_INCLUDE name.
+    // They run config/vitest.config.ts, so a file there still needs a UNIT_INCLUDE name.
     within: UNIT_INCLUDE,
-    sources: ['.github/workflows/pr.yml', '.github/workflows/unit-tests.yml'],
+    sources: ['config/scripts/ci/unit-selection/dependency-graph/ci-unit-files.mjs'],
     mirrors: DEDICATED_UNIT_FILES.map((glob) => glob.replace(/\*\*$/, ''))
   },
   ...NON_UNIT_TEST_RUNNERS

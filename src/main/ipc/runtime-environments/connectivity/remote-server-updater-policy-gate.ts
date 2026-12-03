@@ -186,7 +186,9 @@ export async function enforceRemoteServerUpdaterPolicy(options: {
     )
   }
 
-  const resolveTarget = options.resolveTarget ?? resolveRemoteServerReleaseTarget
+  // This build never looks up releases for remote servers.
+  const resolveTarget: typeof resolveRemoteServerReleaseTarget =
+    options.resolveTarget ?? (async () => ({ kind: 'not-available', delayedUpdate: null }))
   const resolved = await resolveTarget(
     {
       currentVersion,

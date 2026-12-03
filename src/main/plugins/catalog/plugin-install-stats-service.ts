@@ -5,11 +5,8 @@ import {
   type PluginInstallStats
 } from '../../../shared/plugins/catalog/plugin-install-stats'
 import { writePluginFileAtomically } from '../installation/plugin-atomic-file-write'
-import { fetchBoundedJson } from './plugin-bounded-json-fetch'
 
-export const PLUGIN_INSTALL_STATS_URL = 'https://orca.dev/plugins/stats.json'
 const PLUGIN_INSTALL_STATS_MAX_BYTES = 2 * 1024 * 1024
-const PLUGIN_INSTALL_STATS_FETCH_TIMEOUT_MS = 30_000
 // Why 6h: the file is rebuilt daily; counts are display-only, so staleness costs nothing.
 export const PLUGIN_INSTALL_STATS_REFRESH_MS = 6 * 60 * 60 * 1000
 export const PLUGIN_INSTALL_STATS_RETRY_MS = 15 * 60 * 1000
@@ -151,14 +148,7 @@ function isOlderSnapshot(fetched: PluginInstallStats, current: PluginInstallStat
   )
 }
 
-export async function fetchPluginInstallStats(
-  fetcher: typeof fetch = fetch,
-  url = PLUGIN_INSTALL_STATS_URL
-): Promise<PluginInstallStats> {
-  const json = await fetchBoundedJson(fetcher, url, {
-    label: 'plugin install-stats',
-    maxBytes: PLUGIN_INSTALL_STATS_MAX_BYTES,
-    timeoutMs: PLUGIN_INSTALL_STATS_FETCH_TIMEOUT_MS
-  })
-  return parsePluginInstallStats(json)
+// No remote install counts in this build.
+export async function fetchPluginInstallStats(): Promise<PluginInstallStats> {
+  return { generatedAt: null, installs: {} }
 }

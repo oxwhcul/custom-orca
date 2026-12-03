@@ -267,7 +267,6 @@ export function LanguageBrowser({
       }}
       requesting={requestDraft !== null}
       requestDraft={requestDraft ?? undefined}
-      onRequest={isWebClientLocation() ? undefined : (draft = '') => setRequestDraft(draft)}
       onRequestBack={() => setRequestDraft(null)}
       onManagePlugins={
         onboarding || !catalogSupported

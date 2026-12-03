@@ -6,17 +6,12 @@ import {
   type PluginKillListEntry
 } from '../../../shared/plugins/catalog/plugin-kill-list'
 import { PluginKillListStore } from './plugin-kill-list-store'
-import { fetchBoundedJson } from './plugin-bounded-json-fetch'
 
-export const PLUGIN_KILL_LIST_URL = 'https://orca.dev/plugins/kill-list.json'
-const PLUGIN_KILL_LIST_DOWNLOAD_LIMIT = 4 * 1024 * 1024
 // Why: revocations must reach sessions that stay open for days, not only fresh launches.
 export const PLUGIN_KILL_LIST_REFRESH_INTERVAL_MS = 6 * 60 * 60 * 1000
 // Why: a failed refresh must not leave revocations hours stale until the next interval.
 export const PLUGIN_KILL_LIST_RETRY_MS = 15 * 60 * 1000
 const PLUGIN_KILL_LIST_RETRY_CAP_MS = 2 * 60 * 60 * 1000
-// Why: refreshes are chained, so one stalled request would block every later one.
-const PLUGIN_KILL_LIST_FETCH_TIMEOUT_MS = 30_000
 
 type PluginKillListFetcher = () => Promise<PluginKillList>
 
@@ -152,26 +147,9 @@ export class PluginKillListService {
   }
 }
 
-export async function fetchPluginKillList(
-  fetcher: typeof fetch = fetch,
-  url = PLUGIN_KILL_LIST_URL
-): Promise<PluginKillList> {
-  const json = await fetchBoundedJson(fetcher, url, {
-    label: 'plugin kill-list',
-    maxBytes: PLUGIN_KILL_LIST_DOWNLOAD_LIMIT,
-    timeoutMs: PLUGIN_KILL_LIST_FETCH_TIMEOUT_MS
-  })
-  try {
-    const parsed = pluginKillListSchema.parse(json)
-    if (isPluginKillListTooFarInFuture(parsed)) {
-      throw new Error('generatedAt is too far in the future')
-    }
-    return parsed
-  } catch (error) {
-    throw new Error(
-      `invalid plugin kill-list response: ${error instanceof Error ? error.message : String(error)}`
-    )
-  }
+// No remote safety list in this build, so nothing is revoked remotely.
+export async function fetchPluginKillList(): Promise<PluginKillList> {
+  return { ...emptyKillList(), generatedAt: new Date().toISOString() }
 }
 
 function emptyKillList(): PluginKillList {

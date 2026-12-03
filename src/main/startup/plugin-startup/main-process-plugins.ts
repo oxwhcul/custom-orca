@@ -3,7 +3,7 @@ import { PluginImageCache } from '../../plugins/media/plugin-image-cache'
 import { PLUGIN_IMAGE_SCHEME } from '../../../shared/plugins/images/plugin-image-url'
 import { getPluginDesktopFrameServices } from '../../plugins/panels/desktop-actions/plugin-frame-desktop-services'
 import { pluginHostVersion } from '../../../shared/plugins/installation/plugin-host-version'
-import { app, BrowserWindow, net, protocol } from 'electron'
+import { app, BrowserWindow, protocol } from 'electron'
 import { performance } from 'node:perf_hooks'
 import { PluginService } from '../../plugins/plugin-service'
 import { PluginKillListService } from '../../plugins/catalog/plugin-kill-list-service'
@@ -86,33 +86,6 @@ export async function initializeMainProcessPlugins(core: DesktopCore, store: Sto
     getPluginBlock
   })
   core.ensurePluginMarketplaceServices = ensureMarketplaceServices
-  const requestOfficialMarketplaceSeed = (): void => {
-    if (
-      store.getSettings().pluginSystemEnabled !== true ||
-      core.ensurePluginMarketplaceServices !== ensureMarketplaceServices
-    ) {
-      return
-    }
-    void ensureMarketplaceServices()
-      .then(({ marketplace }) => {
-        if (core.ensurePluginMarketplaceServices !== ensureMarketplaceServices) {
-          return
-        }
-        void marketplace
-          .seedOfficialSource()
-          .catch((error) =>
-            console.warn('[plugins] failed to configure the official marketplace:', error)
-          )
-        void marketplace
-          .seedCommunitySource()
-          .catch((error) =>
-            console.warn('[plugins] failed to add the community marketplace:', error)
-          )
-      })
-      .catch((error) =>
-        console.warn('[plugins] failed to load plugin marketplace services:', error)
-      )
-  }
   const bundledPluginRoot = bundledPluginRootForApp(app)
   core.pluginService = new PluginService({
     userDataPath: app.getPath('userData'),
@@ -196,7 +169,6 @@ export async function initializeMainProcessPlugins(core: DesktopCore, store: Sto
   store.onSettingsChanged((updates) => {
     if (updates.pluginSystemEnabled === true) {
       requestBundledPluginBootstrap()
-      requestOfficialMarketplaceSeed()
     }
     if (app.isPackaged && updates.pluginSystemEnabled === true) {
       void core.pluginKillListService
@@ -244,11 +216,6 @@ export async function initializeMainProcessPlugins(core: DesktopCore, store: Sto
   }
   bindDesktopPluginNotices(pluginService, store)
   requestBundledPluginBootstrap()
-  setTimeout(() => {
-    if (net.isOnline()) {
-      requestOfficialMarketplaceSeed()
-    }
-  }, PLUGIN_MARKETPLACE_SEED_STARTUP_DELAY_MS).unref?.()
   // Filter hook/worktree events server-side by each plugin subscription.
   const forwardAgentStatus = createPluginAgentStatusForwarder(pluginDelegate, pluginService)
   agentHookServer.subscribeEnrichedStatus((enriched) => {

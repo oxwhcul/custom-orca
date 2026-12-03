@@ -1,4 +1,4 @@
-import { Check, Clipboard, Eye, FileText, Loader2, Trash2, UploadCloud, X } from 'lucide-react'
+import { Eye, FileText, Loader2, X } from 'lucide-react'
 import type {
   DiagnosticsBundlePayload,
   DiagnosticsStatusPayload
@@ -10,76 +10,23 @@ import { useTranslate, type Translate } from '@/i18n/use-translate'
 export function PrivacyDiagnosticBundleControls({
   status,
   bundle,
-  previewOpened,
-  ticketId,
   collecting,
   openingPreview,
-  uploading,
   discarding,
-  copyingTicket,
-  deletingTicket,
   onCollect,
   onOpenPreview,
-  onUpload,
-  onDiscard,
-  onCopyTicket,
-  onDeleteUploadedBundle,
-  onDismissTicket
+  onDiscard
 }: {
   readonly status: DiagnosticsStatusPayload | null
   readonly bundle: DiagnosticsBundlePayload | null
-  readonly previewOpened: boolean
-  readonly ticketId: string | null
   readonly collecting: boolean
   readonly openingPreview: boolean
-  readonly uploading: boolean
   readonly discarding: boolean
-  readonly copyingTicket: boolean
-  readonly deletingTicket: boolean
   readonly onCollect: () => Promise<void>
   readonly onOpenPreview: () => Promise<void>
-  readonly onUpload: () => Promise<void>
   readonly onDiscard: () => Promise<void>
-  readonly onCopyTicket: () => Promise<void>
-  readonly onDeleteUploadedBundle: () => Promise<void>
-  readonly onDismissTicket: () => void
 }): React.JSX.Element {
   const t = useTranslate()
-  if (ticketId) {
-    return (
-      <>
-        <Button
-          variant="outline"
-          size="sm"
-          disabled={copyingTicket}
-          onClick={() => void onCopyTicket()}
-        >
-          <ActionIcon busy={copyingTicket} icon={<Clipboard className="size-3.5" />} />
-          {t(
-            'auto.components.settings.PrivacyDiagnosticBundleControls.2801d4ce22',
-            'Copy reference ID'
-          )}
-        </Button>
-        <Button
-          variant="destructive"
-          size="sm"
-          disabled={deletingTicket}
-          onClick={() => void onDeleteUploadedBundle()}
-        >
-          <ActionIcon busy={deletingTicket} icon={<Trash2 className="size-3.5" />} />
-          {t(
-            'auto.components.settings.PrivacyDiagnosticBundleControls.7f14a1733c',
-            'Delete sent file'
-          )}
-        </Button>
-        <Button variant="ghost" size="sm" disabled={deletingTicket} onClick={onDismissTicket}>
-          <Check className="size-3.5" />
-          {t('auto.components.settings.PrivacyDiagnosticBundleControls.2ae9a6b63e', 'Done')}
-        </Button>
-      </>
-    )
-  }
-
   if (bundle) {
     return (
       <>
@@ -93,25 +40,6 @@ export function PrivacyDiagnosticBundleControls({
           {t(
             'auto.components.settings.PrivacyDiagnosticBundleControls.798b6f0be5',
             'Open review file'
-          )}
-        </Button>
-        <Button
-          size="sm"
-          title={
-            previewOpened
-              ? undefined
-              : t(
-                  'auto.components.settings.PrivacyDiagnosticBundleControls.d8be621237',
-                  'Open the review file first.'
-                )
-          }
-          disabled={!previewOpened || uploading}
-          onClick={() => void onUpload()}
-        >
-          <ActionIcon busy={uploading} icon={<UploadCloud className="size-3.5" />} />
-          {t(
-            'auto.components.settings.PrivacyDiagnosticBundleControls.aca2c8a367',
-            'Send to support'
           )}
         </Button>
         <Button variant="ghost" size="sm" disabled={discarding} onClick={() => void onDiscard()}>
@@ -139,42 +67,17 @@ export function PrivacyDiagnosticBundleControls({
 }
 
 export function getDiagnosticBundleDescription(
-  {
-    bundle,
-    previewOpened,
-    ticketId
-  }: {
-    readonly bundle: DiagnosticsBundlePayload | null
-    readonly previewOpened: boolean
-    readonly ticketId: string | null
-  },
+  bundle: DiagnosticsBundlePayload | null,
   t: Translate = translate
 ): string {
-  if (ticketId) {
-    return t(
-      'auto.components.settings.PrivacyDiagnosticBundleControls.61676df223',
-      'Diagnostics sent. Share this reference ID with support: {{value0}}.',
-      { value0: ticketId }
-    )
-  }
   if (bundle) {
-    const size = formatBytes(bundle.bytes)
-    if (previewOpened) {
-      return t(
-        'auto.components.settings.PrivacyDiagnosticBundleControls.fd7b3891af',
-        'You opened the review file ({{value0}}). Send that file to support, or discard it.',
-        { value0: size }
-      )
-    }
-    return t(
-      'auto.components.settings.PrivacyDiagnosticBundleControls.62340d4439',
-      'Your review file is ready ({{value0}}). Open it to see what would be sent, then choose whether to send it to support.',
-      { value0: size }
-    )
+    return t('settings.diagnostics.local.ready', 'Your diagnostic file is ready ({{value0}}).', {
+      value0: formatBytes(bundle.bytes)
+    })
   }
   return t(
-    'auto.components.settings.PrivacyDiagnosticBundleControls.19ec5e29b3',
-    'Collects recent app activity and errors into a redacted file you can review before sending. Nothing is uploaded until you choose to send it.'
+    'settings.diagnostics.local.description',
+    'Collects recent app activity and errors into a redacted file on this computer.'
   )
 }
 

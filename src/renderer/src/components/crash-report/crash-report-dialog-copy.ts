@@ -26,10 +26,10 @@ export function formatSummary(report: CrashReportRecord, t: Translate = translat
 
 export function getDialogTitle(report: CrashReportRecord | null, t: Translate = translate): string {
   if (report?.reason === 'main-thread-hang') {
-    return t('crashReport.freeze.title', 'Report a freeze')
+    return t('crashReport.local.freezeTitle', 'Orca stopped responding')
   }
   if (!report) {
-    return t('auto.components.crash.report.CrashReportDialogSurface.reportTitle', 'Report a crash')
+    return t('crashReport.local.title', 'Crash details')
   }
   return report && isReactErrorBoundaryReport(report)
     ? t(
@@ -43,30 +43,13 @@ export function getDialogTitle(report: CrashReportRecord | null, t: Translate = 
 }
 
 export function getDialogDescription(
-  report: CrashReportRecord | null,
+  _report: CrashReportRecord | null,
   t: Translate = translate
 ): string {
-  if (report?.reason === 'main-thread-hang') {
-    return t(
-      'crashReport.freeze.description',
-      'Send the saved freeze report to help us understand what happened.'
-    )
-  }
-  if (!report) {
-    return t(
-      'auto.components.crash.report.CrashReportDialogSurface.reportDescription',
-      'Send a privacy-safe crash report. Recent redacted diagnostic logs are included when available.'
-    )
-  }
-  return report && isReactErrorBoundaryReport(report)
-    ? t(
-        'auto.components.crash.report.CrashReportDialogSurface.uiErrorDescription',
-        'Send a privacy-safe diagnostic report to help us understand the failed UI surface.'
-      )
-    : t(
-        'components.crash.report.CrashReportDialogSurface.closedSummary',
-        'Send a privacy-safe report so we can fix it.'
-      )
+  return t(
+    'crashReport.local.description',
+    'Crash details stay on this computer. Copy them if you want to share them.'
+  )
 }
 
 export function getNotesPlaceholder(

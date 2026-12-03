@@ -20,9 +20,7 @@ import { getBuiltInAppIconUrl } from '../appearance/app-icon-urls'
 import { UpdateStatusRow } from './UpdateStatusRow'
 import { getUpdateStatusRowModel } from './update-status-row-model'
 
-export function GeneralUpdateSettingsSection({
-  headerAction
-}: { headerAction?: React.ReactNode } = {}): React.JSX.Element {
+export function GeneralUpdateSettingsSection(): React.JSX.Element {
   const t = useTranslate()
   const updateStatus = useAppStore((s) => s.updateStatus)
   // Older hosts omit error versions; retain the target for accurate failure copy. Derived state,
@@ -124,12 +122,8 @@ export function GeneralUpdateSettingsSection({
     <SettingsGroup
       key="updates"
       title={t('settings.general.about.title', 'Orca Updates')}
-      action={
-        // The header sits 4px in; this lines a ghost action's text up with the rows' 20px right edge.
-        headerAction ? <div className="pe-2">{headerAction}</div> : undefined
-      }
       onHeaderClick={(event) => {
-        // Only the title reveals channels; an Option-click on the header's Star must stay a star.
+        // Only the title reveals channels, not a header button.
         const onAction = event.target instanceof Element && event.target.closest('button')
         if (event.altKey && !onAction) {
           setChannelSwitcherRevealed((revealed) => !revealed)

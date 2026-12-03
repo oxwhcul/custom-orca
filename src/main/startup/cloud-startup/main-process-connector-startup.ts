@@ -1,7 +1,6 @@
-import { ipcMain, powerMonitor } from 'electron'
+import { ipcMain } from 'electron'
 import { join } from 'node:path'
 import type { ConnectorCloud } from '../../connector-cloud/connector-cloud'
-import { installConnectorHost } from '../../connector-cloud/connector-host-install'
 import { registerLazyIpcHandleGroup } from '../../ipc/lazy-ipc-handle-group'
 import { browserManager } from '../../browser/guest-lifecycle/manager/browser-manager'
 import { installGoogleSetupHostWatch } from '../../google/google-setup-host-watch'
@@ -9,8 +8,7 @@ import { getProfileUserDataPath } from '../../orca-profiles/profile-storage-path
 import { mainProcessState as state } from '../main-process-state'
 
 /**
- * The desktop's or Electron `orca serve`'s connector, as this process's own Orca account.
- * Created before the window exists, so its sign-in and sign-out hooks always find it.
+ * Local setup handlers only: the connector cloud itself is removed from this build.
  */
 export function installMainProcessConnectorCloud(serve: boolean): void {
   if (!state.core.runtime || !state.store) {
@@ -18,13 +16,6 @@ export function installMainProcessConnectorCloud(serve: boolean): void {
   }
   const runtime = state.core.runtime
   const userDataPath = getProfileUserDataPath()
-  const host = installConnectorHost({
-    runtime,
-    store: state.store,
-    userDataPath,
-    kind: serve ? 'serve' : 'desktop',
-    isFenced: () => state.isQuitting
-  })
   // `orca serve` runs agents too, with its own offscreen browser or a paired desktop's.
   installGoogleSetupHostWatch(runtime, {
     setStandingDownloadClaim: (resolver) => browserManager.setStandingDownloadClaim(resolver),
@@ -34,7 +25,6 @@ export function installMainProcessConnectorCloud(serve: boolean): void {
   if (serve) {
     return
   }
-  powerMonitor.on('resume', host.refreshLinearLogins)
   const googleSetupChannels = [
     'googleSetup:pickClientFile',
     'googleSetup:saveAppFile',

@@ -88,7 +88,7 @@ export const PLUGIN_CATALOG_POLICY_NOTES: readonly string[] = [
   'For a README:',
   '',
   '```md',
-  '[Open in Orca](https://orca.dev/plugins/acme.gleam-syntax?catalog=community)',
+  '[Open in Orca](orca://plugins/acme.gleam-syntax?catalog=community)',
   '```',
   '',
   '## Clients before format 2',

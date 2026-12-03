@@ -3,7 +3,7 @@ import { normalizeExternalBrowserUrl } from '../../../shared/browser/navigation/
 import { isRendererDocumentNavigation } from './renderer-document-navigation'
 
 // Allow only Orca's plain support address (no query string, headers, or other recipients).
-const ALLOWED_PRIVILEGED_MAILTO_URLS = new Set(['mailto:help@stably.ai'])
+const ALLOWED_PRIVILEGED_MAILTO_URLS = new Set<string>()
 
 export function normalizePrivilegedExternalUrl(rawUrl: string): string | null {
   const trimmed = rawUrl.trim()

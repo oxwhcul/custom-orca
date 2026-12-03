@@ -4,16 +4,16 @@ import type { Translate } from '@/i18n/use-translate'
 
 export type InstallCopy = { ctaLabel: string; url: string }
 
-export const ANDROID_INSTALL_GUIDE_URL = 'https://orca.dev/docs/android-apk'
+export const ANDROID_INSTALL_GUIDE_URL = 'https://github.com/oxwhcul/custom-orca/releases'
 
 export function getInstallCopy(platform: Platform, t: Translate = translate): InstallCopy {
   return platform === 'ios'
     ? {
         ctaLabel: t('auto.components.mobile.mobile.platform.copy.openAppStore', 'Open App Store'),
-        url: 'https://apps.apple.com/app/orca-ide/id6766130217'
+        url: 'https://github.com/oxwhcul/custom-orca/releases'
       }
     : {
         ctaLabel: t('auto.components.mobile.mobile.platform.copy.downloadApk', 'Download APK'),
-        url: 'https://orca.dev/download/android'
+        url: 'https://github.com/oxwhcul/custom-orca/releases'
       }
 }

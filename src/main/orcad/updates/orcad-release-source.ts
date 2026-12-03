@@ -215,6 +215,10 @@ export async function resolveOrcadReleaseTarget(options: {
 }): Promise<OrcadReleaseResolution> {
   options.signal?.throwIfAborted()
   const { baseUrl, fixtureOrigin } = resolveOrcadReleaseBaseUrl(options.baseUrlOverride)
+  // Server self-update is disabled in this build; only the isolated test fixture resolves.
+  if (!fixtureOrigin) {
+    return { available: false, reason: 'not-published' }
+  }
   let tag: string
   let version: string
   if (options.targetTag) {

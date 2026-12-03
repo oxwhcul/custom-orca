@@ -1,4 +1,4 @@
-// The signed `com.stablyai.orca` helper `.app` bundle that runs the Rust `orca-terminal-host`
+// The signed `com.oxwhcul.customorca` helper `.app` bundle that runs the Rust `orca-terminal-host`
 // under launchd while inheriting Orca.app's TCC grants (Downloads, Desktop, Documents, FDA)
 // and Local Network UUID identity.
 const { spawnSync } = require('node:child_process')

@@ -3,7 +3,6 @@ import type { TopLevelView } from '../../../../shared/ui-chrome/ui-chrome-types'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { CodexSharedSettingsNoticeCard } from '../../components/terminal-pane/provider-notices/codex-settings/CodexSharedSettingsNoticeCard'
 import { NotificationCardStack } from '../../components/notifications/NotificationCardStack'
-import { StarNagCard } from '../../components/star-nag/StarNagCard'
 import { AGENT_HOOK_CONSENT_ACTIVE } from '../../../../shared/agent-hook-listener/configuration/agent-hook-consent'
 import { AgentHookConsentCard } from '../../components/agent-hook-consent/AgentHookConsentCard'
 import { WorkspaceCleanupRunCard } from '../../components/workspace-cleanup/removal/run/WorkspaceCleanupRunCard'
@@ -76,9 +75,6 @@ export function AppNotificationCards({
       </Suspense>
       <OverlayBoundary boundaryId="overlay.workspace-cleanup-run" resetKey={activeView}>
         <WorkspaceCleanupRunCard />
-      </OverlayBoundary>
-      <OverlayBoundary boundaryId="overlay.star-nag" resetKey={activeView}>
-        <StarNagCard />
       </OverlayBoundary>
       {AGENT_HOOK_CONSENT_ACTIVE ? (
         <OverlayBoundary boundaryId="overlay.agent-hook-consent" resetKey={activeView}>

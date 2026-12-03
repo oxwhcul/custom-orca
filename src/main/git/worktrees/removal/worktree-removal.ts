@@ -120,7 +120,7 @@ async function performRemoveWorktree(
   if (force) {
     args.push('--force')
   }
-  args.push(worktreePath)
+  args.push('--', worktreePath)
   const listedPath =
     removedWorktree && 'path' in removedWorktree && typeof removedWorktree.path === 'string'
       ? removedWorktree.path

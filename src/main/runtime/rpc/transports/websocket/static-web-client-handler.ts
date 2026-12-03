@@ -18,8 +18,30 @@ const STATIC_WEB_CONTENT_TYPES = new Map([
   ['.woff2', 'font/woff2']
 ])
 
+const STATIC_WEB_CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self' 'wasm-unsafe-eval'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data:",
+  "connect-src 'self' ws: wss:",
+  "worker-src 'self' blob:",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'"
+].join('; ')
+
+function applySecurityHeaders(response: ServerResponse): void {
+  response.setHeader('X-Content-Type-Options', 'nosniff')
+  response.setHeader('X-Frame-Options', 'DENY')
+  response.setHeader('Referrer-Policy', 'no-referrer')
+  response.setHeader('Content-Security-Policy', STATIC_WEB_CONTENT_SECURITY_POLICY)
+}
+
 /** A server without a web client still answers plain HTTP, so callers fail fast instead of hanging. */
 export const answerWithoutWebClient: RequestListener = (_request, response) => {
+  applySecurityHeaders(response)
   writeHttpStatus(response, 404)
 }
 
@@ -89,6 +111,7 @@ async function handleStaticRequest(
   }
 
   response.statusCode = 200
+  applySecurityHeaders(response)
   response.setHeader(
     'Content-Type',
     STATIC_WEB_CONTENT_TYPES.get(extname(absolutePath)) ?? 'application/octet-stream'
@@ -175,6 +198,9 @@ function isAllowedStaticWebPath(pathname: string): boolean {
 function writeHttpStatus(response: ServerResponse, statusCode: number): void {
   if (response.destroyed) {
     return
+  }
+  if (!response.headersSent) {
+    applySecurityHeaders(response)
   }
   response.statusCode = statusCode
   response.end()

@@ -323,29 +323,8 @@
   },
   {
     "filePath": "mobile/src/settings/about-screen.tsx",
-    "kind": "jsx-attribute:title",
-    "text": "@orca_build",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "mobile/src/settings/about-screen.tsx",
-    "kind": "jsx-attribute:title",
-    "text": "orca.dev",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "mobile/src/settings/about-screen.tsx",
     "kind": "jsx-text",
-    "text": "Orca",
-    "dynamic": false,
-    "count": 1
-  },
-  {
-    "filePath": "mobile/src/settings/about-screen.tsx",
-    "kind": "jsx-attribute:title",
-    "text": "stablyai/orca",
+    "text": "Custom Orca",
     "dynamic": false,
     "count": 1
   },

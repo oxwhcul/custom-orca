@@ -7,7 +7,6 @@
   "execution": "data",
   "description": "GitHub's own VS Code themes: Light Default, Dark Default, Dark Dimmed and the high-contrast variants.",
   "license": "MIT",
-  "repository": "https://github.com/stablyai/orca-plugins/tree/main/plugins/github-vscode-theme",
   "engines": {
     "orca": ">=1.4.245"
   },

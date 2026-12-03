@@ -1,6 +1,4 @@
 // Which source addresses `orca serve` accepts, decided once at startup.
-import { classifyRemotePairingHostname } from '../../../../shared/remote-runtime/pairing/remote-pairing-address'
-import { resolveAdvertisedPairingHostname } from './pairing/network/pairing-endpoint'
 import { classifyNetworkSource } from '../transports/websocket/source-admission/network-source-class'
 import {
   PublicSourceRefusal,
@@ -29,33 +27,13 @@ export function resolveServeNetworkSourcePolicy(args: {
   record: NetworkSourcePolicyRecord & { guardSince: number }
   devices: readonly DeviceEntry[]
 }): ServeNetworkSourcePolicy {
-  if (args.options.allowPublic) {
-    return { kind: 'public-allowed', reason: 'flag' }
-  }
   if (args.options.refusePublic) {
     return { kind: 'local-only', forced: true }
   }
-  if (args.record.allowPublicSources) {
-    return { kind: 'public-allowed', reason: 'paired-public' }
+  if (args.options.allowPublic) {
+    return { kind: 'public-allowed', reason: 'flag' }
   }
-  if (advertisesNonLocalAddress(args.options.pairingAddress)) {
-    return { kind: 'public-allowed', reason: 'pairing-address' }
-  }
-  // Any row from before the guard (pending offers included) may belong to a client that reaches us from a public address.
-  const predating = args.devices.filter(
-    (device) => device.ephemeral !== true && device.pairedAt <= args.record.guardSince
-  ).length
-  return predating > 0 ? { kind: 'grandfathered', devices: predating } : { kind: 'local-only' }
-}
-
-/** Hostnames resolve elsewhere, so only a loopback, LAN or Tailscale IP literal counts as local. */
-function advertisesNonLocalAddress(pairingAddress: string | null): boolean {
-  const hostname = resolveAdvertisedPairingHostname(pairingAddress)
-  if (hostname === null) {
-    return false
-  }
-  const kind = classifyRemotePairingHostname(hostname)
-  return kind === 'public' || kind === 'custom'
+  return { kind: 'local-only' }
 }
 
 export function describeServeNetworkSourcePolicy(

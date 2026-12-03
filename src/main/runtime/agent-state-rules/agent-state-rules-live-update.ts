@@ -233,7 +233,8 @@ export function startAgentStateRulesLiveUpdates(
   const updater = new AgentStateRulesLiveUpdater({
     userDataPath: environment.getPath('userData'),
     appVersion: environment.getVersion(),
-    isPackaged: environment.isPackaged(),
+    // Remote rule downloads are disabled in this build; bundled and override rules still load.
+    isPackaged: false,
     fetch: (url, init) => getMainHttpClient().fetch(url, init),
     readSettings: () => store.getSettings(),
     onActivated

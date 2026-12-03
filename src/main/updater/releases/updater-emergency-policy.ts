@@ -64,7 +64,8 @@ export function watchEmergencyUpdateFloor(onChanged: () => void): (governed: boo
   const updater = new ReleaseAssetPolicyLiveUpdater(EMERGENCY_UPDATE_POLICY, {
     userDataPath,
     appVersion,
-    isPackaged: environment.isPackaged(),
+    // This build never downloads remote policies.
+    isPackaged: false,
     fetch: (url, init) => getMainHttpClient().fetch(url, init),
     onFetched: apply
   })

@@ -249,10 +249,10 @@ async function performAddWorktree(
     args.push('--no-checkout')
   }
   if (options.checkoutExistingBranch) {
-    args.push(worktreePath, branch)
+    args.push('--', worktreePath, branch)
   } else {
     // Avoid inheriting the base's upstream; same-name remote bases are tracked explicitly afterward.
-    args.push('--no-track', '-b', branch, worktreePath)
+    args.push('--no-track', '-b', branch, '--', worktreePath)
     if (baseBranch) {
       baseContext = await resolveWorktreeAddBaseContext(
         repoPath,

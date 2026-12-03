@@ -88,14 +88,14 @@ export function mobileSettingsMenuGroups({
         label: t('settings.menuScreen.privacyPolicy', 'Privacy policy'),
         icon: Shield,
         external: true,
-        onPress: () => openExternal('https://orca.dev/privacy')
+        onPress: () => openExternal('https://github.com/oxwhcul/custom-orca#readme')
       },
       {
         id: 'support',
         label: t('settings.menuScreen.support', 'Support'),
         icon: LifeBuoy,
         external: true,
-        onPress: () => openExternal('https://github.com/stablyai/orca/issues')
+        onPress: () => openExternal('https://github.com/oxwhcul/custom-orca/issues')
       }
     ]
   ]

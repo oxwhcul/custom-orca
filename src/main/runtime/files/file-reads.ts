@@ -211,7 +211,8 @@ export class RuntimeFileReads {
     length: number
   ): Promise<RuntimeFileReadChunkResult> {
     requireLocalRuntimeFileRoute(await this.host.resolveRuntimeFileTarget(worktreeSelector))
-    return readLocalFileRange(filePath, offset, length)
+    const authorizedPath = await resolveRuntimeAuthorizedPath(filePath, this.host.requireStore())
+    return readLocalFileRange(authorizedPath, offset, length)
   }
 
   /** A host image a chat names, under desktop's chat-image rule; the path must be on this machine. */

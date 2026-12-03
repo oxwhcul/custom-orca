@@ -88,7 +88,6 @@ export const EXECUTION_HOST_METHODS = [
   'clipboard.commitImageUpload',
   'clipboard.saveImageAsTempFile',
   'clipboard.startImageUpload',
-  'files.browseServerDir',
   'files.createFile',
   'files.list',
   'files.open',

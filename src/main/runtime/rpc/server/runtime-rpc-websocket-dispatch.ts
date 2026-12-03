@@ -184,7 +184,9 @@ export class RuntimeRpcWebSocketDispatch extends RuntimeRpcMobileDevices {
       device,
       transport?.transport === 'direct' && transport.hasUpgradeOrigin === true
     )
-
+    if (device.scope === 'mobile' && request.method === 'files.browseServerDir') {
+      return reply(JSON.stringify(this.buildError(request.id, 'forbidden', 'Forbidden')))
+    }
     // Relay bypasses local dispatcher checks; admit only mobile-allowlisted methods.
     if (device.scope === 'mobile' && MOBILE_RPC_METHOD_ALLOWLIST.has(request.method)) {
       // Forward desktop-negotiated capabilities to phone server sockets.

@@ -23,6 +23,8 @@ export const OFFICIAL_PLUGIN_PUBLISHER = 'stablyai'
 export const OFFICIAL_PLUGIN_ID_PREFIX = 'orca-'
 export const OFFICIAL_MARKETPLACE_OWNER = 'stablyai'
 export const OFFICIAL_MARKETPLACE_REPOSITORY = 'orca-plugins'
+// The account hosting the catalog; distinct from the `stablyai` publisher ID bundled plugins carry.
+export const OFFICIAL_MARKETPLACE_REPOSITORY_OWNER = 'oxwhcul'
 
 // Why: skill contributions are not supported, so a plugin declaring one fails to install.
 // Shared catalogs this build does not control still list such packs; hide them so users never
@@ -226,7 +228,7 @@ export type PluginCatalogGitSource = z.infer<typeof catalogV2GitSourceSchema>
 
 export const OFFICIAL_MARKETPLACE_GIT_SOURCE: PluginMarketplaceGitSource = {
   kind: 'git',
-  url: 'https://github.com/stablyai/orca-plugins.git',
+  url: 'https://github.com/oxwhcul/orca-plugins.git',
   ref: 'main'
 }
 
@@ -275,7 +277,7 @@ export function isOfficialMarketplaceGitSource(url: string): boolean {
   const source = parseGitRepositoryIdentity(url)
   return (
     source?.host === 'github.com' &&
-    source.owner.toLowerCase() === OFFICIAL_MARKETPLACE_OWNER &&
+    source.owner.toLowerCase() === OFFICIAL_MARKETPLACE_REPOSITORY_OWNER &&
     source.repository.toLowerCase() === OFFICIAL_MARKETPLACE_REPOSITORY
   )
 }

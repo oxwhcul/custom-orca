@@ -86,7 +86,7 @@ describe.skipIf(process.platform !== 'darwin' && process.platform !== 'linux')(
           env: {
             ...process.env,
             ELECTRON_RUN_AS_NODE: '1',
-            XPC_SERVICE_NAME: 'application.com.stablyai.orca.111.222'
+            XPC_SERVICE_NAME: 'application.com.oxwhcul.customorca.111.222'
           },
           stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe', 'pipe', 'pipe', 'pipe']
         }
