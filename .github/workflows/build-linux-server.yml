@@ -1,0 +1,119 @@
+name: Build Linux server
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: single-vm
+  cancel-in-progress: false
+
+env:
+  ORCA_BACKGROUND_LAUNCH: '1'
+  TARGET: linux-x64-glibc
+  ARCHIVE: custom-orca-linux-x64.tar.gz
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/install-node-dependencies
+        with:
+          cache-pnpm-store: 'false'
+
+      # orcad refuses to build without the phone page, which resolves from mobile/node_modules.
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: |
+          pnpm install --frozen-lockfile
+          git diff --exit-code -- package.json pnpm-lock.yaml pnpm-workspace.yaml
+
+      - name: Build the mobile web bundle
+        run: pnpm run build:mobile-web
+
+      - name: Build the server template
+        run: pnpm run build:orcad-template --targets "$TARGET"
+
+      - name: Build the browser client
+        run: pnpm run build:web
+
+      - name: Package
+        run: |
+          node config/scripts/orcad-distribution/server-artifact/pack-orcad-server-artifact.mjs \
+            --template out/orcad-template --target "$TARGET" --out-dir out/orca-server
+          # The server tarball has no browser client; `orca serve` looks for it at <root>/out/web.
+          mkdir -p out/dist/stage
+          tar -xzf out/orca-server/orca-server-linux-x64.tar.gz -C out/dist/stage
+          top="$(ls out/dist/stage)"
+          cp -R out/web "out/dist/stage/$top/out/web"
+          tar -C out/dist/stage --sort=name --owner=0 --group=0 --numeric-owner \
+            --mtime="@$(git log -1 --format=%ct)" -cf - "$top" | gzip -n -9 > "out/dist/$ARCHIVE"
+          rm -rf out/dist/stage
+          (cd out/dist && sha256sum "$ARCHIVE" > SHA256SUMS.txt)
+
+      # The tarball's own Node runs the smoke, so these images need neither Node nor devDependencies.
+      - name: Start and pair on bare Ubuntu images
+        run: |
+          smoke="$PWD/config/scripts/orcad-distribution/server-artifact"
+          for image in ubuntu:24.04 ubuntu:26.04; do
+            echo "::group::$image"
+            docker run --rm --init -e ORCA_BACKGROUND_LAUNCH \
+              -v "$PWD/out/dist:/artifacts:ro" -v "$smoke:/smoke:ro" -e ARCHIVE "$image" sh -ec '
+                cd /artifacts && sha256sum -c SHA256SUMS.txt
+                mkdir -p /tmp/runtime
+                tar -xzf "/artifacts/$ARCHIVE" -C /tmp/runtime --strip-components=1
+                /tmp/runtime/runtimes/node-*/bin/node /smoke/smoke-orcad-server-artifact.mjs --archive "/artifacts/$ARCHIVE"
+              '
+            echo '::endgroup::'
+          done
+
+      # A missing web root only logs a warning, so the pairing smoke alone would not catch it.
+      - name: Serve the browser client
+        run: |
+          install="$RUNNER_TEMP/install"
+          mkdir -p "$install"
+          tar -xzf "out/dist/$ARCHIVE" -C "$install" --strip-components=1
+          ORCA_USER_DATA_PATH="$RUNNER_TEMP/profile" setsid "$install/bin/orca-ide" serve --port 6768 \
+            > "$RUNNER_TEMP/serve.log" 2>&1 &
+          server=$!
+          trap 'kill -- "-$server" 2>/dev/null || true' EXIT
+          base=http://127.0.0.1:6768
+          if ! curl -fsS --retry 60 --retry-delay 1 --retry-all-errors -o "$RUNNER_TEMP/web-index.html" "$base/web-index.html"; then
+            # The log holds pairing secrets, so only its warnings are printed.
+            grep -F '[orcad]' "$RUNNER_TEMP/serve.log" || true
+            exit 1
+          fi
+          asset="$(grep -oE 'assets/[A-Za-z0-9._-]+\.js' "$RUNNER_TEMP/web-index.html" | head -n1)"
+          curl -fsS -o /dev/null "$base/$asset"
+          echo "Served web-index.html and $asset"
+
+      - name: Summarize
+        run: |
+          {
+            echo '### custom-orca-linux-x64'
+            echo '```'
+            ls -l out/dist
+            cat out/dist/SHA256SUMS.txt
+            tar -xzOf "out/dist/$ARCHIVE" --wildcards '*/VERSION'
+            echo
+            tar -tzf "out/dist/$ARCHIVE" | awk -F/ '{ sub(/\/$/, "") } NF <= 3'
+            echo
+            tar -tzf "out/dist/$ARCHIVE" | grep -E '\.node$|/bin/|/rg$'
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: custom-orca-linux-x64
+          path: |
+            out/dist/${{ env.ARCHIVE }}
+            out/dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
