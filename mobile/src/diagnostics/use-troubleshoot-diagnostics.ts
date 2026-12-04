@@ -1,12 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { HostInstance } from 'react-native'
 import { Platform } from 'react-native'
+import { getNetworkStateAsync } from 'expo-network'
 import { useMobileTranslation } from '../i18n/use-mobile-translation'
 import { loadHostCatalog, loadHosts } from '../host-catalog/host-store'
-import {
-  startDiagnosticFetchTimeout,
-  type DiagnosticFetchTimeout
-} from './diagnostic-fetch-timeout'
 import { formatEndpoint, testHostReachability, unreachableHostDetail } from './host-reachability'
 import type { CheckResult, DiagnosticStatus } from './troubleshoot-view'
 
@@ -17,7 +14,6 @@ export function useTroubleshootDiagnostics() {
   const [hostEndpoints, setHostEndpoints] = useState<string[]>([])
   const abortRef = useRef(false)
   const diagnosticRunRef = useRef(0)
-  const activeInternetCheckRef = useRef<DiagnosticFetchTimeout | null>(null)
 
   useEffect(() => {
     let disposed = false
@@ -44,16 +40,12 @@ export function useTroubleshootDiagnostics() {
     // Cancel diagnostics when the route detaches; a run can outlive the screen.
     abortRef.current = true
     diagnosticRunRef.current += 1
-    activeInternetCheckRef.current?.dispose()
-    activeInternetCheckRef.current = null
   }, [])
 
   const runDiagnostics = useCallback(async () => {
     const runId = diagnosticRunRef.current + 1
     diagnosticRunRef.current = runId
     abortRef.current = false
-    activeInternetCheckRef.current?.dispose()
-    activeInternetCheckRef.current = null
     setDiagnosticStatus('running')
     setChecks([])
 
@@ -100,45 +92,22 @@ export function useTroubleshootDiagnostics() {
     }
     setChecks([...results])
 
-    const internetCheck = startDiagnosticFetchTimeout(5000)
-    activeInternetCheckRef.current = internetCheck
+    // Why: read the OS network state so diagnostics never probe an external service.
     try {
-      const resp = await fetch('https://dns.google/resolve?name=example.com&type=A', {
-        signal: internetCheck.signal
-      })
+      const network = await getNetworkStateAsync()
       if (!isCurrentRun()) {
         return
       }
-      results.push(
-        resp.ok
-          ? {
-              label: t('diagnostics.useTroubleshootDiagnostics.internet', 'Internet'),
-              status: 'pass',
-              detail: t('diagnostics.useTroubleshootDiagnostics.connected', 'Connected')
-            }
-          : {
-              label: t('diagnostics.useTroubleshootDiagnostics.internet', 'Internet'),
-              status: 'warn',
-              detail: t(
-                'diagnostics.useTroubleshootDiagnostics.unexpectedResponse',
-                'Unexpected response'
-              )
-            }
-      )
-    } catch {
-      if (!isCurrentRun()) {
-        return
-      }
+      const online = network.isConnected === true && network.isInternetReachable !== false
       results.push({
         label: t('diagnostics.useTroubleshootDiagnostics.internet', 'Internet'),
-        status: 'fail',
-        detail: t('diagnostics.useTroubleshootDiagnostics.noConnection', 'No connection')
+        status: online ? 'pass' : 'fail',
+        detail: online
+          ? t('diagnostics.useTroubleshootDiagnostics.connected', 'Connected')
+          : t('diagnostics.useTroubleshootDiagnostics.noConnection', 'No connection')
       })
-    } finally {
-      internetCheck.dispose()
-      if (activeInternetCheckRef.current === internetCheck) {
-        activeInternetCheckRef.current = null
-      }
+    } catch {
+      // An unreadable network state says nothing about connectivity, so no row.
     }
 
     if (!isCurrentRun()) {

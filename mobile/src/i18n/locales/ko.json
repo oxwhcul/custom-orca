@@ -2143,8 +2143,7 @@
       "pairedCount": "{{count}}개 페어링됨",
       "pairedHosts": "페어링된 호스트",
       "platform": "플랫폼",
-      "reachable": "{{endpoint}}에 연결 가능",
-      "unexpectedResponse": "예상치 못한 응답"
+      "reachable": "{{endpoint}}에 연결 가능"
     },
     "webShellUpdateFailureCopy": {
       "blockedReason": "차단됨: {{reason}}.",

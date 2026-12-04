@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "Orca",
-    "slug": "orca-mobile",
+    "name": "Custom Orca",
+    "slug": "custom-orca-mobile",
     "version": "0.0.73",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -32,7 +32,7 @@
     "ios": {
       "deploymentTarget": "16.4",
       "supportsTablet": true,
-      "bundleIdentifier": "com.stably.orca.mobile",
+      "bundleIdentifier": "com.oxwhcul.customorca.mobile",
       "buildNumber": "1",
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true,
@@ -90,7 +90,7 @@
         "android.permission.USE_BIOMETRIC",
         "android.permission.USE_FINGERPRINT"
       ],
-      "package": "dev.orca.app",
+      "package": "com.oxwhcul.customorca.mobile",
       "versionCode": 37
     },
     "plugins": [

@@ -66,15 +66,6 @@ function BundledIcon({ source, size = 16 }: { source: ImageSourcePropType; size?
   )
 }
 
-function FaviconIcon({ domain, size = 16 }: { domain: string; size?: number }) {
-  return (
-    <Image
-      source={{ uri: `https://www.google.com/s2/favicons?domain=${domain}&sz=64` }}
-      style={{ width: size, height: size, borderRadius: radii.mark }}
-    />
-  )
-}
-
 function AgentLetterIcon({ letter, size = 16 }: { letter: string; size?: number }) {
   const colors = useMobileColors()
   return (
@@ -124,16 +115,13 @@ export function MobileAgentIcon({ agentId, size = 16 }: { agentId: string; size?
     return <Terminal size={size} color={colors.textMuted} />
   }
 
-  // Use bundled favicon instead of Google service for offline/regional availability (#8451).
+  // Bundled icons only: agents without one get a letter, with no favicon service call (#8451).
   const iconAgentId = agentId === 'dsb' ? 'dsh' : agentId
   const bundledIcon = iconAssets[iconAgentId]
   if (bundledIcon) {
     return <BundledIcon source={bundledIcon} size={size} />
   }
   const agent = MOBILE_AGENT_CATALOG.find((entry) => entry.id === agentId)
-  if (agent?.faviconDomain) {
-    return <FaviconIcon domain={agent.faviconDomain} size={size} />
-  }
   const label = agent?.label ?? agentId
   return <AgentLetterIcon letter={label.charAt(0).toUpperCase()} size={size} />
 }

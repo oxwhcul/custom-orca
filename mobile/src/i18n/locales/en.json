@@ -694,7 +694,6 @@
       "hostDataFailed": "Could not read host data",
       "internet": "Internet",
       "connected": "Connected",
-      "unexpectedResponse": "Unexpected response",
       "noConnection": "No connection",
       "reachable": "Reachable at {{endpoint}}",
       "hosts": "Hosts",

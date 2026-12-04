@@ -2202,8 +2202,7 @@
       "pairedCount": "Pareados: {{count}}",
       "pairedHosts": "Hosts pareados",
       "platform": "Plataforma",
-      "reachable": "Acessível em {{endpoint}}",
-      "unexpectedResponse": "Resposta inesperada"
+      "reachable": "Acessível em {{endpoint}}"
     },
     "webShellUpdateFailureCopy": {
       "blockedReason": "Bloqueado: {{reason}}.",

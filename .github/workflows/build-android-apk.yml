@@ -1,0 +1,114 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: single-vm
+  cancel-in-progress: false
+
+env:
+  APP_ID: com.oxwhcul.customorca.mobile
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+
+      # The hosted image ships the Android SDK; Gradle fetches missing components once licences are accepted.
+      - name: Set up Android SDK
+        run: |
+          test -d "$ANDROID_HOME"
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null
+
+      - name: Install mobile dependencies
+        working-directory: mobile
+        run: |
+          pnpm install --frozen-lockfile
+          git diff --exit-code -- package.json pnpm-lock.yaml pnpm-workspace.yaml
+
+      - name: Expo prebuild
+        working-directory: mobile
+        run: npx expo prebuild --platform android --no-install
+
+      # A throwaway key per run: no stored secrets, so a newer APK cannot update an older install in place.
+      - name: Generate ephemeral signing key
+        run: |
+          set -euo pipefail
+          umask 077
+          password="$(openssl rand -hex 24)"
+          echo "::add-mask::$password"
+          KEY_PASSWORD="$password" keytool -genkeypair -keystore "$RUNNER_TEMP/sideload.keystore" \
+            -storetype PKCS12 -storepass:env KEY_PASSWORD -keypass:env KEY_PASSWORD \
+            -alias sideload -keyalg RSA -keysize 4096 -validity 10000 -dname 'CN=Custom Orca sideload'
+          {
+            echo "ORCA_ANDROID_KEYSTORE_PATH=$RUNNER_TEMP/sideload.keystore"
+            echo "ORCA_ANDROID_KEYSTORE_PASSWORD=$password"
+            echo "ORCA_ANDROID_KEY_ALIAS=sideload"
+            echo "ORCA_ANDROID_KEY_PASSWORD=$password"
+            echo "ORCA_ANDROID_REQUIRE_RELEASE_SIGNING=true"
+          } >> "$GITHUB_ENV"
+
+      # Release, not debug: a debug build of a dev-client app needs a Metro server to start.
+      - name: Build release APK
+        working-directory: mobile/android
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a
+
+      - name: Remove signing key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/sideload.keystore"
+
+      - name: Verify and package
+        run: |
+          set -euo pipefail
+          apk=mobile/android/app/build/outputs/apk/release/app-release.apk
+          tools="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n1)"
+          "$tools/apksigner" verify --verbose --print-certs "$apk"
+          badging="$("$tools/aapt2" dump badging "$apk")"
+          grep -F "package: name='$APP_ID'" <<< "$badging"
+          grep -E "^(application-label:|native-code:)" <<< "$badging"
+          abis="$(unzip -Z1 "$apk" 'lib/*' | cut -d/ -f2 | sort -u)"
+          if [ "$abis" != arm64-v8a ]; then
+            echo "::error::Expected only arm64-v8a native libraries, found: $abis"
+            exit 1
+          fi
+          version="$(node -p 'require("./mobile/app.json").expo.version')"
+          name="custom-orca-mobile-$version-arm64-v8a.apk"
+          mkdir -p out/apk
+          cp "$apk" "out/apk/$name"
+          (cd out/apk && sha256sum "$name" > SHA256SUMS.txt)
+          {
+            echo "### $name"
+            echo '```'
+            ls -l out/apk
+            cat out/apk/SHA256SUMS.txt
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: custom-orca-android-apk
+          path: |
+            out/apk/*.apk
+            out/apk/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7

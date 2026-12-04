@@ -2139,8 +2139,7 @@
       "pairedCount": "已配對 {{count}} 台",
       "pairedHosts": "已配對的主機",
       "platform": "平台",
-      "reachable": "可透過 {{endpoint}} 連線",
-      "unexpectedResponse": "非預期的回應"
+      "reachable": "可透過 {{endpoint}} 連線"
     },
     "webShellUpdateFailureCopy": {
       "blockedReason": "已封鎖：{{reason}}。",

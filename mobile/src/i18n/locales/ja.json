@@ -2139,8 +2139,7 @@
       "pairedCount": "{{count}} 台ペアリング済み",
       "pairedHosts": "ペアリング済みのホスト",
       "platform": "プラットフォーム",
-      "reachable": "{{endpoint}} に到達可能",
-      "unexpectedResponse": "予期しない応答"
+      "reachable": "{{endpoint}} に到達可能"
     },
     "webShellUpdateFailureCopy": {
       "blockedReason": "ブロックしました: {{reason}}。",

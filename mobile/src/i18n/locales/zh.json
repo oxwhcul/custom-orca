@@ -2140,8 +2140,7 @@
       "pairedCount": "已配对 {{count}} 台",
       "pairedHosts": "已配对的主机",
       "platform": "平台",
-      "reachable": "可通过 {{endpoint}} 访问",
-      "unexpectedResponse": "响应异常"
+      "reachable": "可通过 {{endpoint}} 访问"
     },
     "webShellUpdateFailureCopy": {
       "blockedReason": "已阻止：{{reason}}",
