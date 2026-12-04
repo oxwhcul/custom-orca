@@ -80,4 +80,8 @@ jobs:
           node config/scripts/electron-installation/platform-layout/install-electron-package-binary.mjs
           ORCA_SHARD_SOURCE_SHA="$(git rev-parse HEAD)"
           export ORCA_SHARD_SOURCE_SHA
-          pnpm run test --maxWorkers=4
+          for shard in 1/4 2/4 3/4 4/4; do
+            echo "::group::Unit tests shard $shard"
+            pnpm run test --maxWorkers=2 --shard="$shard"
+            echo "::endgroup::"
+          done
