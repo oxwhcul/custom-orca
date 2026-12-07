@@ -4,6 +4,7 @@ import type { AutomationService } from './automation-service'
 import type { AutomationBotLauncher } from './launch/automation-launch'
 import { runtimeBotAutomationSessions } from '../bots/bot-automation-sessions'
 import { bindLookAroundToAutomations } from '../bots/bot-look-around-runtime'
+import { bindGitHubTriggersToAutomations } from '../github/triggers/github-trigger-runtime'
 import { bindGoogleTriggersToAutomations } from '../google/google-trigger-runtime'
 import {
   runtimeBotRunRefusals,
@@ -92,4 +93,5 @@ export function bindBotAutomations(
     service.runInAutomationLane(automationId, operation)
   bindLookAroundToAutomations(service, runtime)
   bindGoogleTriggersToAutomations(service, store, runtime)
+  bindGitHubTriggersToAutomations(service, store, runtime)
 }

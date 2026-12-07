@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import {
+  botEventSources,
+  botEventTriggerRefusal,
+  wontFireNote
+} from '../../shared/bot-event-sources'
+import {
   describeAutomationEventTrigger,
   formatAutomationEventTrigger,
   offeredEvents,
@@ -322,5 +327,43 @@ describe('--on trigger specs', () => {
     })
     expect(server).toContain("This Orca server (box1) isn't signed in to Orca Cloud")
     expect(server).toContain('`orca auth login` in a terminal on box1')
+  })
+
+  it('offers and allows github.* triggers via the local outbound poller without Orca Cloud', () => {
+    const localBot = {
+      name: 'Scout',
+      github: null,
+      cloudSignedOut: true,
+      githubEvents2: true,
+      githubWorkflows: true,
+      githubCiFinished: true,
+      githubLocalPoller: true,
+      localGh: 'signed-in' as const
+    }
+    expect(botEventSources(localBot)).toEqual(['github'])
+    expect(
+      botEventTriggerRefusal(localBot, [
+        { source: 'github', event: 'ci_failed' },
+        { source: 'github', event: 'workflow_finished' },
+        { source: 'github', event: 'security_alert' }
+      ])
+    ).toBeNull()
+    expect(wontFireNote(localBot, [{ source: 'github', event: 'pr_opened' }])).toBeNull()
+    const options = formatAutomationTriggerOptions('github', localBot)
+    expect(options).toContain('Local outbound GitHub poller')
+    expect(options).toContain('github.ci_failed  when')
+    expect(options).toContain('github.security_alert  when')
+    expect(options).toContain('github.workflow_finished')
+
+    const signedOutLocal = {
+      name: 'Scout',
+      github: null,
+      githubLocalPoller: false,
+      localGh: 'signed-out' as const
+    }
+    expect(
+      botEventTriggerRefusal(signedOutLocal, [{ source: 'github', event: 'ci_failed' }])
+    ).toContain('gh auth login')
+    expect(formatAutomationTriggerOptions('github', signedOutLocal)).toContain('gh auth login')
   })
 })

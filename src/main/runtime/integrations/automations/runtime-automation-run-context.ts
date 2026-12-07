@@ -1,12 +1,19 @@
 import type { AutomationDestination } from '../../../../shared/automations/ownership/automation-owner-precondition'
-import type { RuntimeRepoSelector } from '../../workspaces/catalog/runtime-repo-selector'
-import type { ExecutionHostId } from '../../../../shared/execution-host/execution-host'
+import {
+  hostQualifiedRepoSelector,
+  type RuntimeRepoSelector
+} from '../../workspaces/catalog/runtime-repo-selector'
+import {
+  parseExecutionHostId,
+  type ExecutionHostId
+} from '../../../../shared/execution-host/execution-host'
 import type { Worktree } from '../../../../shared/worktree/types'
 import type {
   AutomationCreateInput,
   AutomationUpdateInput,
   AutomationWorkspaceMode
 } from '../../../../shared/automations/automation-definition'
+import type { Automation } from '../../../../shared/automations/automation-definition'
 import type { Repo } from '../../../../shared/repository/repo-types'
 
 export function assertAutomationRunContextMatchesTarget(
@@ -21,6 +28,24 @@ export function assertAutomationRunContextMatchesTarget(
   if (runContext.repoId !== repo.id || runContext.path !== repo.path) {
     throw new Error('Automation project does not match its run context.')
   }
+}
+
+export async function assertUpdatedProjectRunContext(
+  updates: RuntimeAutomationUpdateInput,
+  current: Pick<Automation, 'projectId' | 'runContext'>,
+  showRepo: RuntimeAutomationTargetResolvers['showRepo']
+): Promise<void> {
+  if (!updates.runContext || !current.projectId) {
+    return
+  }
+  const host = parseExecutionHostId(updates.runContext?.hostId ?? current.runContext?.hostId)
+  const repo = await showRepo(
+    hostQualifiedRepoSelector(
+      `id:${current.projectId}`,
+      host?.kind === 'runtime' ? 'local' : host?.id
+    )
+  )
+  assertAutomationRunContextMatchesTarget(updates.runContext, repo)
 }
 
 export type RuntimeAutomationTargetResolvers = {

@@ -15,6 +15,11 @@ import type { ConnectorCloud } from '../../connector-cloud/connector-cloud'
 import { botsCloudClient } from '../../connector-cloud/bots-cloud-client'
 import type { ConnectorCloudFeature } from '../../../shared/connectors/connector-cloud-contract'
 import { cloudTriggerPeopleSearch } from '../../automations/bot-trigger-people'
+import {
+  localGitHubPeopleSearch,
+  localGitHubRefResolver,
+  readLocalGitHubHearingState
+} from '../../github/triggers/github-ref-resolution'
 import type { ExternalConversationSeam } from '../../external-conversations/external-conversation-seam'
 import { installExternalConversations } from '../../external-conversations/external-conversations-install'
 import { HEADLESS_RUNTIME_WINDOW_ID } from '../../../shared/remote-runtime/session-graph/runtime-session-contracts'
@@ -175,11 +180,13 @@ export abstract class OrcaRuntimeWithAgentTransitions extends OrcaRuntimeWithTer
   setConnectorCloud(cloud: ConnectorCloud | null): void {
     this.connectorCloud = cloud
     this.automation.takesThreadReplies = () => cloud?.takesThreadReplies() ?? false
-    this.automation.placeRefs = () => cloud?.refResolver() ?? null
+    this.automation.placeRefs = () => cloud?.refResolver() ?? localGitHubRefResolver
     this.automation.triggerPeople = (bot) =>
       cloud?.cloudFeatures()?.has('triggers.people' satisfies ConnectorCloudFeature)
         ? cloudTriggerPeopleSearch(botsCloudClient(cloud), bot)
-        : null
+        : cloud
+          ? null
+          : localGitHubPeopleSearch
     const takes = (feature: ConnectorCloudFeature) => cloud?.cloudFeatures()?.has(feature) ?? false
     this.automation.cloudTriggers = () => ({
       own: takes('triggers.own'),
@@ -189,11 +196,16 @@ export abstract class OrcaRuntimeWithAgentTransitions extends OrcaRuntimeWithTer
       except: takes('triggers.except'),
       project: takes('triggers.project')
     })
+    this.automation.localGitHubState = () =>
+      this.connectorCloud
+        ? Promise.resolve({ githubLocalPoller: false })
+        : readLocalGitHubHearingState()
   }
 
   constructor(...args: ConstructorParameters<typeof OrcaRuntimeWithTerminalWorkerRestartResume>) {
     super(...args)
     this.servedOrcaProfileId = args[2]?.servedOrcaProfileId ?? null
+    this.setConnectorCloud(null)
     this.automation.botChat = (bot, id) => botChatTakingMail(this, bot, id)
     this.agentTransitions.subscribe((change) => this.terminalAgentPhonePush.observe(change))
     followAgentPhasesForBots(this.agentTransitions, this.botChangeNotices, {

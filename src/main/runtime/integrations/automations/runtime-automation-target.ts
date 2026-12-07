@@ -163,12 +163,18 @@ export function assertNoBotOwnedSettings(input: BotOwnedSettings, botAgent: stri
   }
 }
 
+export type LocalGitHubHearingState = {
+  githubLocalPoller: boolean
+  localGh?: 'signed-in' | 'signed-out' | 'missing'
+}
+
 /** A rule from a source the bot has no connector for would be saved and never fire. */
 export function assertBotHearsEventTriggers(
   bot: Bot,
-  on: readonly AutomationEventTrigger[] | undefined
+  on: readonly AutomationEventTrigger[] | undefined,
+  localGitHub?: LocalGitHubHearingState
 ): void {
-  const refusal = botEventTriggerRefusal(bot, on ?? [])
+  const refusal = botEventTriggerRefusal(localGitHub ? { ...bot, ...localGitHub } : bot, on ?? [])
   if (refusal) {
     throw new Error(refusal)
   }
@@ -190,18 +196,20 @@ export function assertThreadReplies(
 }
 
 /** The bot a new automation targets, once its own settings and event rules pass; null for a project's. */
-export function requireCreatableAutomationBot(
+export async function requireCreatableAutomationBot(
   store: RuntimeStore | null,
   input: BotOwnedSettings & { bot?: AutomationBotTarget; on?: readonly AutomationEventTrigger[] },
-  webhooks: { hearing(bot: Bot): Bot }
-): Bot | null {
+  webhooks: { hearing(bot: Bot): Bot },
+  localGitHubState?: () => Promise<LocalGitHubHearingState>
+): Promise<Bot | null> {
   if (!input.bot) {
     return null
   }
   const bot = requireAutomationBot(store, input.bot)
   const agent = botAutomationAgent(input.bot, bot)
   assertNoBotOwnedSettings(input, agent)
-  assertBotHearsEventTriggers(webhooks.hearing(bot), input.on)
+  const localGitHub = input.on?.length && localGitHubState ? await localGitHubState() : undefined
+  assertBotHearsEventTriggers(webhooks.hearing(bot), input.on, localGitHub)
   return bot
 }
 

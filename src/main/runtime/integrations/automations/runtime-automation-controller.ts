@@ -1,5 +1,3 @@
-import { hostQualifiedRepoSelector } from '../../workspaces/catalog/runtime-repo-selector'
-import { parseExecutionHostId } from '../../../../shared/execution-host/execution-host'
 import type { AutomationService } from '../../../automations/automation-service'
 import type {
   Automation,
@@ -31,7 +29,11 @@ import type { ConnectorRefResolver } from '../../../connector-cloud/connector-re
 import type { Bot } from '../../../../shared/bot-types'
 import type { TriggerPeopleSearch } from '../../../automations/bot-trigger-people'
 import { NO_CLOUD_TRIGGERS } from '../../../automations/bot-trigger-people'
-import type { BotChatLookup, RuntimeAutomationTargetResolvers } from './runtime-automation-target'
+import type {
+  BotChatLookup,
+  LocalGitHubHearingState,
+  RuntimeAutomationTargetResolvers
+} from './runtime-automation-target'
 
 export class RuntimeAutomationController {
   /** Null until the runtime starts automations. */
@@ -47,6 +49,10 @@ export class RuntimeAutomationController {
   triggerPeople: (bot: Bot) => TriggerPeopleSearch | null = () => null
   /** Which rules this host's Orca Cloud takes (CloudTriggers); set with the connector. */
   cloudTriggers = () => NO_CLOUD_TRIGGERS
+  /** Whether local outbound GitHub polling via `gh` is available on this host. */
+  localGitHubState: () => Promise<LocalGitHubHearingState> = async () => ({
+    githubLocalPoller: false
+  })
   /** A bot's chat a run may continue; set with the runtime, which reads its chats. */
   botChat: BotChatLookup = async () => null
 
@@ -145,7 +151,12 @@ export class RuntimeAutomationController {
       import('./runtime-automation-run-context'),
       import('./runtime-automation-bot-update')
     ])
-    const bot = requireCreatableAutomationBot(store, input, this.webhooks)
+    const bot = await requireCreatableAutomationBot(
+      store,
+      input,
+      this.webhooks,
+      this.localGitHubState
+    )
     assertThreadReplies(this.takesThreadReplies, input.bot)
     const target = bot
       ? botAutomationTarget(bot)
@@ -209,7 +220,7 @@ export class RuntimeAutomationController {
     const [
       { copyRuntimeAutomationPatchValues, hasRuntimeAutomationUpdateValue },
       { assertAutomationBotAtWrite, assertThreadReplies, resolveRuntimeAutomationTarget },
-      { assertAutomationRunContextMatchesTarget },
+      { assertAutomationRunContextMatchesTarget, assertUpdatedProjectRunContext },
       { assertBotPlacesUnchanged },
       { patchBotAutomationUpdate }
     ] = await Promise.all([
@@ -248,19 +259,8 @@ export class RuntimeAutomationController {
         patch.reuseSession = false
       }
     }
-    if (
-      !targetChanged &&
-      hasRuntimeAutomationUpdateValue(updates, 'runContext') &&
-      current.projectId
-    ) {
-      const host = parseExecutionHostId(updates.runContext?.hostId ?? current.runContext?.hostId)
-      const repo = await this.resolvers.showRepo(
-        hostQualifiedRepoSelector(
-          `id:${current.projectId}`,
-          host?.kind === 'runtime' ? 'local' : host?.id
-        )
-      )
-      assertAutomationRunContextMatchesTarget(updates.runContext, repo)
+    if (!targetChanged && hasRuntimeAutomationUpdateValue(updates, 'runContext')) {
+      await assertUpdatedProjectRunContext(updates, current, this.resolvers.showRepo)
     }
     if (!targetChanged && patch.reuseSession && current.workspaceMode !== 'existing') {
       throw new Error('Session reuse requires an existing workspace target.')

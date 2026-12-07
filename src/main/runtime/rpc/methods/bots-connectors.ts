@@ -11,6 +11,7 @@ import { orcaSignInServer } from '../../../bots/orca-sign-in-server'
 import { resolveGoogleConnect } from '../../../google/google-connect-slot'
 import { readGoogleDefaultAccount } from '../../../google/google-credential-store'
 import { botOfSession } from '../../../bots/bot-session-tabs'
+import { resolveRegisteredGitHubRepoSlugs } from '../../../github/triggers/github-ref-resolution'
 import { defineMethod, InvalidArgumentError } from '../core'
 import { CONNECTOR_ACT_METHOD } from './connector-act'
 
@@ -46,13 +47,19 @@ export const BOT_CONNECTORS_METHOD = defineMethod({
     if (!bot) {
       throw new InvalidArgumentError("Run this from a bot's chat.")
     }
+    const cloud = runtime.getConnectorCloud?.() ?? null
     // The cloud's own words when it can't answer: signed out, not connected yet, or an older cloud.
     const act = (verb: 'capabilities' | 'places') =>
       CONNECTOR_ACT_METHOD.handler({ sessionId: callerSessionId, verb, args: {} }, context)
-    const [gh, capabilities, places] = await Promise.all([
+    const [gh, capabilities, places, localRepos] = await Promise.all([
       readGhSignIn(),
-      act('capabilities').catch((error: unknown) => (error instanceof Error ? error : null)),
-      act('places').catch((error: unknown) => (error instanceof Error ? error : null))
+      cloud
+        ? act('capabilities').catch((error: unknown) => (error instanceof Error ? error : null))
+        : null,
+      cloud
+        ? act('places').catch((error: unknown) => (error instanceof Error ? error : null))
+        : null,
+      cloud ? Promise.resolve([]) : resolveRegisteredGitHubRepoSlugs(runtime.listRepos?.() ?? [])
     ])
     const sources =
       capabilities && !(capabilities instanceof Error) && capabilities.ok
@@ -64,15 +71,34 @@ export const BOT_CONNECTORS_METHOD = defineMethod({
         : undefined
     const workspaces: Workspaces = listed
       ? { workspaces: listed.workspaces }
-      : {
-          workspaces: [],
-          workspacesNote:
-            places instanceof Error
-              ? places.message
-              : places && !places.ok
+      : !cloud
+        ? localRepos.length > 0
+          ? {
+              workspaces: [
+                {
+                  source: 'github',
+                  ref: 'local-gh',
+                  label: 'Local GitHub (gh CLI)',
+                  places: localRepos.map((slug) => ({ ref: slug, label: slug }))
+                }
+              ]
+            }
+          : {
+              workspaces: [],
+              workspacesNote:
+                gh === 'signed-in'
+                  ? 'No registered GitHub repos in Orca yet; pass `owner/repo` explicitly in triggers.'
+                  : 'Sign in with `gh auth login` (and/or add GitHub repos to Orca) for local GitHub polling.'
+            }
+        : {
+            workspaces: [],
+            workspacesNote:
+              places instanceof Error
                 ? places.message
-                : 'Orca Cloud could not list them.'
-        }
+                : places && !places.ok
+                  ? places.message
+                  : 'Orca Cloud could not list them.'
+          }
     const googleConnect = await resolveGoogleConnect()
     return {
       bot: bot.name,
@@ -80,6 +106,7 @@ export const BOT_CONNECTORS_METHOD = defineMethod({
         bot,
         {
           gh,
+          githubPoller: !cloud,
           server: orcaSignInServer(runtime),
           cloudFailure:
             capabilities instanceof Error
