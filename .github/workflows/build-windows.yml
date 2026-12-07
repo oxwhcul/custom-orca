@@ -1,0 +1,74 @@
+name: Build Windows x64
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-windows-x64
+  cancel-in-progress: false
+
+env:
+  ORCA_BACKGROUND_LAUNCH: '1'
+  NODE_OPTIONS: --max-old-space-size=4096
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/install-node-dependencies
+        with:
+          cache-pnpm-store: 'false'
+
+      # orcad / beforePack refuse to package without the mobile web bundle, which resolves from mobile/node_modules.
+      - name: Install mobile dependencies
+        working-directory: mobile
+        shell: bash
+        run: |
+          pnpm install --frozen-lockfile
+          git diff --exit-code -- package.json pnpm-lock.yaml pnpm-workspace.yaml
+
+      - name: Build orcad template (win32-x64)
+        shell: bash
+        run: pnpm run build:orcad-template --targets win32-x64
+
+      - name: Build desktop release assets and Windows native helpers
+        shell: bash
+        run: pnpm run build:release
+
+      - name: Ensure Electron native runtime
+        shell: bash
+        run: node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron
+
+      - name: Package Windows x64 installer
+        shell: bash
+        env:
+          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+        run: pnpm exec electron-builder --config config/electron-builder.config.cjs --win --publish never
+
+      - name: Verify artifacts and checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s dist/orca-windows-setup.exe
+          (cd dist && sha256sum orca-windows-setup.exe > SHA256SUMS.txt)
+          ls -lh dist/orca-windows-setup.exe dist/SHA256SUMS.txt
+          cat dist/SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: custom-orca-windows-x64
+          path: |
+            dist/orca-windows-setup.exe
+            dist/orca-windows-setup.exe.blockmap
+            dist/latest.yml
+            dist/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
