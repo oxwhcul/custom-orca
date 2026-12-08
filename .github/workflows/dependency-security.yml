@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   # A called workflow sees the caller's name; reusing the caller's group would deadlock it.
-  group: ${{ github.workflow == 'Verify' && 'single-vm-dependency-security' || 'single-vm' }}
+  group: ${{ github.workflow == 'Verify' && format('verify-dependency-security-{0}', github.ref) || format('dependency-security-{0}', github.ref) }}
   cancel-in-progress: false
 
 env:

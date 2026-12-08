@@ -9,11 +9,11 @@ import {
 } from '../../../../shared/execution-host/execution-host'
 import type { Worktree } from '../../../../shared/worktree/types'
 import type {
+  Automation,
   AutomationCreateInput,
   AutomationUpdateInput,
   AutomationWorkspaceMode
 } from '../../../../shared/automations/automation-definition'
-import type { Automation } from '../../../../shared/automations/automation-definition'
 import type { Repo } from '../../../../shared/repository/repo-types'
 
 export function assertAutomationRunContextMatchesTarget(

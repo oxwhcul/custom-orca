@@ -10,6 +10,7 @@ import { ghExecFileAsync } from '../../git/command-runner/hosted-cli/gh-exec-fil
 import { extractExecError } from '../../git/command-runner/process-capture/exec-error'
 import { readGhSignIn } from '../../bots/bot-local-sign-ins'
 import { isDefaultGitHubHost } from '../../../shared/github/repositories/repository-identity-key'
+import { getRepoRoutingConnectionId } from '../../../shared/execution-host/execution-host'
 import type { Repo } from '../../../shared/repository/repo-types'
 import { getIssueGitHubApiRepository } from '../repositories/github-api-repository'
 import { parseGitHubRepoRef, parseGitHubRepoSlug, parseGitHubSubject } from './github-trigger-match'
@@ -126,12 +127,12 @@ export const localGitHubPeopleSearch: TriggerPeopleSearch = async (source, query
 
 /** Resolves unique `owner/repo` slugs on `github.com` from Orca's registered repos. */
 export async function resolveRegisteredGitHubRepoSlugs(
-  repos: readonly Pick<Repo, 'path' | 'connectionId'>[]
+  repos: readonly Pick<Repo, 'path' | 'connectionId' | 'executionHostId'>[]
 ): Promise<string[]> {
   const resolved = await Promise.all(
     repos.map(async (repo) => {
       try {
-        const info = await getIssueGitHubApiRepository(repo.path, repo.connectionId)
+        const info = await getIssueGitHubApiRepository(repo.path, getRepoRoutingConnectionId(repo))
         if (!info || !isDefaultGitHubHost(info.host)) {
           return null
         }

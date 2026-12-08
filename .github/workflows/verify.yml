@@ -2,17 +2,14 @@ name: Verify
 
 on:
   push:
-    branches: [main]
-  pull_request:
-    branches: [main]
+    branches: [dev, main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# One group for every ref, so only one VM runs at a time. GitHub keeps one pending run; a newer one replaces it.
 concurrency:
-  group: single-vm
+  group: verify-${{ github.ref }}
   cancel-in-progress: false
 
 env:
@@ -23,8 +20,7 @@ jobs:
     uses: ./.github/workflows/dependency-security.yml
 
   verify:
-    needs: dependency-security
-    # An advisory finding fails the run but must not hide the test results.
+    # Run independently of dependency-security so baseline advisories do not block or hide unit test results.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     # Upstream split the unit suite across 12 runners; here it runs on one.
@@ -51,7 +47,7 @@ jobs:
 
       - name: Lint
         env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BASE_SHA: ${{ github.event.before }}
         run: |
           # A manual run or rewritten history has no usable base commit.
           git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null || BASE_SHA=origin/main
