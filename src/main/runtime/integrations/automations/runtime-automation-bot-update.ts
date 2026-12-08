@@ -24,13 +24,25 @@ import {
   botAutomationAgent,
   botAutomationTarget,
   requireAutomationBot,
-  withCheckedBotChat
+  withCheckedBotChat,
+  type LocalGitHubHearingState
 } from './runtime-automation-target'
 
 type BotAutomationLookups = Pick<
   RuntimeAutomationController,
-  'webhooks' | 'triggerPeople' | 'cloudTriggers' | 'placeRefs' | 'botChat'
+  'webhooks' | 'triggerPeople' | 'cloudTriggers' | 'placeRefs' | 'botChat' | 'localGitHubState'
 >
+
+function effectiveTriggerCapabilities(
+  lookups: BotAutomationLookups,
+  localGitHub?: LocalGitHubHearingState
+) {
+  const base = lookups.cloudTriggers()
+  if (!localGitHub?.githubLocalPoller) {
+    return base
+  }
+  return { ...base, own: true, github2: true, workflows: true, ciFinished: true, except: true }
+}
 
 /** The rules and bot target a new automation is saved with, looked up for its bot. */
 export async function botAutomationCreateRules(
@@ -38,10 +50,11 @@ export async function botAutomationCreateRules(
   bot: Bot | null,
   input: RuntimeAutomationCreateInput
 ) {
+  const localGitHub = bot && input.on?.length ? await lookups.localGitHubState() : undefined
   // Only a bot automation can take rules its owner's own pull requests start.
   assertCloudTakesTriggers(
     bot
-      ? lookups.cloudTriggers()
+      ? effectiveTriggerCapabilities(lookups, localGitHub)
       : {
           own: true,
           github2: true,
@@ -81,11 +94,17 @@ export async function patchBotAutomationUpdate(
   assertNoBotOwnedSettings(updates, agent)
   patch.bot &&= await withCheckedBotChat(patch.bot, bot, lookups.botChat, current.bot)
   if (bot) {
-    assertBotHearsEventTriggers(lookups.webhooks.hearing(bot), updates.on)
+    const localGitHub =
+      updates.on?.length || patch.on?.length ? await lookups.localGitHubState() : undefined
+    assertBotHearsEventTriggers(lookups.webhooks.hearing(bot), updates.on, localGitHub)
     patch.agentId = agent
     patch.workspaceId = botAutomationTarget(bot).workspaceId
     if (patch.on) {
-      assertCloudTakesTriggers(lookups.cloudTriggers(), patch.on, current.on)
+      assertCloudTakesTriggers(
+        effectiveTriggerCapabilities(lookups, localGitHub),
+        patch.on,
+        current.on
+      )
       patch.on = await withTriggerPeople(lookups.triggerPeople(bot), patch.on, current.on)
     }
   }

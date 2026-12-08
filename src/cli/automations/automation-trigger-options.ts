@@ -4,6 +4,7 @@ import {
   AUTOMATION_EVENT_KINDS,
   type AutomationEventSource
 } from '../../shared/automation-event-triggers'
+import { GH_MISSING, GH_UNREAD, ghSignedOutGap } from '../../shared/bots/bot-connectors-view'
 import {
   botEventSources,
   signedOutTriggerOptionsNote,
@@ -24,6 +25,9 @@ import {
 import { WEBHOOK_TRIGGER_OPTIONS } from '../webhooks/webhook-trigger-spec'
 import { GOOGLE_TRIGGER_OPTIONS } from '../google/google-event-trigger-spec'
 import { GOOGLE_EVENT_SOURCES, isGoogleTrigger } from '../../shared/automation-google-triggers'
+
+const LOCAL_GITHUB_POLLER_NOTE =
+  'Local outbound GitHub poller (via signed-in gh CLI, ~60s interval, no Orca Cloud required): pass in=<owner/repo> or subject=<owner/repo#n> to watch any accessible repository or PR; without in=/subject=, repo events watch Orca-registered GitHub repositories and mentioned, review_requested and assigned also check GitHub notifications. Your own pushes, comments, reviews and labels start nothing (preventing self-trigger loops), except CI results, PR merge/close/conflicts, deployments, security alerts, finished workflow runs, and PRs you open when from= names me. ci_passed, ci_finished and pr_conflicted follow one pull request, so they need subject=. Results go to the bot chat (--results-to thread requires Orca Cloud).'
 
 // Offered only for a bot whose host's Orca Cloud takes webhooks.
 const ALL_SOURCES: readonly AutomationEventSource[] = [
@@ -63,6 +67,15 @@ export function formatAutomationTriggerOptions(
     }
     const words: Record<string, string> = EVENT_WORDS[source]
     if (bot && !heard?.includes(source)) {
+      if (source === 'github' && bot.githubLocalPoller === false) {
+        const gap =
+          bot.localGh === 'missing'
+            ? GH_MISSING
+            : bot.localGh === 'signed-out'
+              ? ghSignedOutGap(bot.signInServer ?? null)
+              : GH_UNREAD
+        return `github: none of these start ${bot.name} until local gh auth is ready (${gap}): ${AUTOMATION_EVENT_KINDS.github.map((event) => `github.${event}`).join(', ')}`
+      }
       const name = CONNECTOR_SOURCE_NAMES[source]
       return `${source}: none of these start ${bot.name}, which has no ${name} connector (\`orca bot connectors --offer ${source}\` shows its owner a Connect card): ${AUTOMATION_EVENT_KINDS[source].map((event) => `${source}.${event}`).join(', ')}`
     }
@@ -93,7 +106,11 @@ export function formatAutomationTriggerOptions(
       ...(source === 'slack'
         ? ['  on=mine  slack.reaction only: only reactions on your own messages']
         : []),
-      ...(SOURCE_NOTES[source] ? [`  ${SOURCE_NOTES[source]}`] : []),
+      ...(source === 'github' && bot?.githubLocalPoller === true
+        ? [`  ${LOCAL_GITHUB_POLLER_NOTE}`]
+        : SOURCE_NOTES[source]
+          ? [`  ${SOURCE_NOTES[source]}`]
+          : []),
       ...(workflows ? [`  ${WORKFLOW_WAIT_RECIPE}`] : []),
       ...(older
         ? [

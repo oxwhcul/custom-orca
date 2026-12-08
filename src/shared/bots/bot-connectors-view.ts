@@ -60,6 +60,7 @@ export const LINEAR_NO_KEY =
 // server: this host's name when it is a headless Orca server; null on a computer with Orca's window.
 export type LocalSignIns = {
   gh?: 'signed-in' | 'signed-out' | 'missing'
+  githubPoller?: boolean
   server?: string | null
   cloudFailure?: string
   linear: boolean
@@ -177,7 +178,10 @@ export function botConnectorServices(
                   ? ghSignedOutGap(local.server ?? null)
                   : GH_UNREAD
           }),
-      wakes: bot.github !== null
+      wakes: bot.github !== null || (local.githubPoller === true && local.gh === 'signed-in'),
+      ...(local.githubPoller === true && local.gh === 'signed-in'
+        ? { detail: 'Local outbound GitHub poller active via gh (no Orca Cloud required).' }
+        : {})
     },
     {
       source: 'linear',

@@ -43,6 +43,7 @@ import { listedBotsFacts } from './bots-list-facts'
 import { normalizeBotSidebarView } from '../../../../shared/bots/bot-sidebar-view'
 import { OWNER_ACTS_FOR } from '../../../../shared/bots/bot-acts-for'
 import { orcaSignInServer } from '../../../bots/orca-sign-in-server'
+import { readGhSignIn } from '../../../bots/bot-local-sign-ins'
 import { refuseUnsavedFolderDrafts } from '../../repositories/folder-workspace-deletion'
 
 async function updateBot(params: BotUpdateParams, context: RpcContext) {
@@ -122,6 +123,9 @@ export const BOT_METHODS = [
       const webhooks = runtime.getWebhooks()
       const listing = runtime.bots.listing()
       const signInServer = orcaSignInServer(runtime)
+      const connectorCloud = runtime.getConnectorCloud()
+      const gh = connectorCloud ? undefined : await readGhSignIn()
+      const localGitHub = !connectorCloud && gh === 'signed-in'
       return {
         ...listing,
         // An empty map, not an absent one, says this host keeps item marks: clients tell it from an older host.
@@ -133,11 +137,13 @@ export const BOT_METHODS = [
         botSidebarView: normalizeBotSidebarView(runtime.getUIState().botSidebarView),
         ...(listing.bots.length > 0 ? await listedBotsFacts(runtime) : {}),
         ...(webhooks ? { webhooks: webhooks.advertised() } : {}),
-        ...(runtime.getConnectorCloud()?.botListFacts() ?? {
+        ...(connectorCloud?.botListFacts() ?? {
           threadReplies: false,
-          githubEvents2: false,
-          githubWorkflows: false,
-          githubCiFinished: false
+          githubEvents2: localGitHub,
+          githubWorkflows: localGitHub,
+          githubCiFinished: localGitHub,
+          githubLocalPoller: localGitHub,
+          ...(gh ? { localGh: gh } : {})
         }),
         signInServer
       }

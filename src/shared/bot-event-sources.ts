@@ -11,6 +11,7 @@ import { isGoogleTrigger } from './automation-google-triggers'
 import type { Automation } from './automations/automation-definition'
 import type { Bot } from './bot-types'
 import { CONNECTOR_SOURCE_NAMES } from './connectors/external-conversation-link'
+import { GH_MISSING, GH_UNREAD, ghSignedOutGap } from './bots/bot-connectors-view'
 import {
   hostNotSignedIn,
   unknownHostSignInHint,
@@ -34,6 +35,10 @@ export type BotConnectors = Pick<Bot, 'name'> &
     githubWorkflows?: boolean
     /** Its host's Orca Cloud sends github.ci_finished (`triggers.ci_finished`). */
     githubCiFinished?: boolean
+    /** Its host polls GitHub locally via signed-in `gh` CLI (no Orca Cloud required). */
+    githubLocalPoller?: boolean
+    /** Local `gh` sign-in state when Orca Cloud is absent. */
+    localGh?: 'signed-in' | 'signed-out' | 'missing'
   }
 
 type EventRule = Pick<AutomationEventTrigger, 'source' | 'event'>
@@ -44,7 +49,7 @@ const WEBHOOKS_OFF = "Orca Cloud doesn't support webhooks yet"
 export function botEventSources(bot: BotConnectors): AutomationEventSource[] {
   const connected: Record<AutomationEventSource, unknown> = {
     slack: bot.slack,
-    github: bot.github,
+    github: bot.github || bot.githubLocalPoller === true,
     linear: bot.linear,
     webhook: bot.webhooks === true,
     // Google events come from this host's own sign-in, once the owner turns Google on for the bot.
@@ -130,13 +135,35 @@ export function signedOutTriggerOptionsNote(bot: BotConnectors): string {
   )
 }
 
+function localGhGap(bot: BotConnectors): string {
+  if (bot.localGh === 'missing') {
+    return GH_MISSING
+  }
+  if (bot.localGh === 'signed-out') {
+    return ghSignedOutGap(bot.signInServer ?? null)
+  }
+  return GH_UNREAD
+}
+
+function cloudBlockedRules<Rule extends EventRule>(
+  bot: BotConnectors,
+  triggers: readonly Rule[]
+): Rule[] {
+  if (!bot.cloudSignedOut) {
+    return []
+  }
+  return cloudEventRules(triggers).filter(
+    (rule) => !(rule.source === 'github' && bot.githubLocalPoller === true)
+  )
+}
+
 /** Why these rules can't start this bot and what can instead; null when every rule can. */
 export function botEventTriggerRefusal(
   bot: BotConnectors,
   triggers: readonly EventRule[]
 ): string | null {
   // Asked before anything else: signed in, the rest may be fine, and the owner signs in from the chat.
-  const cloud = bot.cloudSignedOut ? cloudEventRules(triggers) : []
+  const cloud = cloudBlockedRules(bot, triggers)
   if (cloud.length > 0) {
     return signedOutRefusal(bot, cloud)
   }
@@ -151,6 +178,12 @@ export function botEventTriggerRefusal(
   if (google.length === unheard.length) {
     const events = [...new Set(google.map(({ source, event }) => `${source}.${event}`))]
     return `${googleOff(bot)}. Until then ${events.join(', ')} would never start it.`
+  }
+  const localGitHubOnly =
+    bot.githubLocalPoller === false && unheard.every(({ source }) => source === 'github')
+  if (localGitHubOnly) {
+    const events = [...new Set(unheard.map(({ source, event }) => `${source}.${event}`))]
+    return `${localGhGap(bot)} Until then ${events.join(', ')} would never start ${bot.name}.`
   }
   const events = [
     ...new Set(
@@ -174,15 +207,26 @@ export function botEventTriggerRefusal(
 
 /** Why a saved rule never fires, for a listing; null when it can. */
 export function wontFireNote(bot: BotConnectors, triggers: readonly EventRule[]): string | null {
-  const cloud = bot.cloudSignedOut ? cloudEventRules(triggers) : []
+  const cloud = cloudBlockedRules(bot, triggers)
   if (cloud.length > 0) {
     return `won't fire until ${bot.signInServer ?? 'this computer'} signs in to Orca Cloud (${cloud.map(({ source, event }) => `${source}.${event}`).join(', ')})`
   }
   // Only a host that says its cloud stopped taking webhooks; an older one doesn't say.
   const unheard = unheardEventTriggers({ ...bot, webhooks: bot.webhooks ?? true }, triggers)
-  const connectors = unheard.filter(({ source }) => isConnectorSource(source))
+  const localGitHub = unheard.filter(
+    ({ source }) => source === 'github' && bot.githubLocalPoller === false
+  )
+  const connectors = unheard.filter(
+    ({ source }) =>
+      isConnectorSource(source) && !(source === 'github' && bot.githubLocalPoller === false)
+  )
   const google = unheard.filter(({ source }) => isGoogleTrigger({ source }))
   const reasons = [
+    ...(localGitHub.length > 0
+      ? [
+          `${localGhGap(bot)} (${localGitHub.map(({ source, event }) => `${source}.${event}`).join(', ')})`
+        ]
+      : []),
     ...(connectors.length > 0
       ? [
           `${bot.name} has no ${connectorNames(

@@ -48,4 +48,19 @@ describe('orca bot connectors, Google', () => {
     })?.detail
     expect(detail).toBe('Me@Work.com: Gmail ready; me@gmail.com: Gmail ready')
   })
+
+  it('marks GitHub as waking via local outbound poller when githubPoller is enabled and gh is signed in', () => {
+    const bot = { slack: null, linear: null, github: null, google: false }
+    const active = botConnectorServices(bot, { gh: 'signed-in', githubPoller: true, linear: false })
+    const ghRow = active.find((s) => s.source === 'github')
+    expect(ghRow?.wakes).toBe(true)
+    expect(ghRow?.detail).toContain('Local outbound GitHub poller active')
+
+    const signedOut = botConnectorServices(bot, {
+      gh: 'signed-out',
+      githubPoller: true,
+      linear: false
+    })
+    expect(signedOut.find((s) => s.source === 'github')?.wakes).toBe(false)
+  })
 })
