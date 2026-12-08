@@ -1,4 +1,4 @@
-name: PR Fast
+name: Public CI Fast PR Gate
 
 on:
   pull_request:
@@ -7,54 +7,33 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: pr-fast-${{ github.ref }}
-  cancel-in-progress: true
-
-env:
-  ORCA_BACKGROUND_LAUNCH: '1'
-
 jobs:
   pr-fast:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          # Changed-code lint needs the base commit.
-          fetch-depth: 0
-          persist-credentials: false
-
-      - uses: ./.github/actions/install-node-dependencies
-        id: install
-        with:
-          native-runtime: node
-          node-version: '24'
-
-      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
-        with:
-          bun-version-file: config/.bun-version
-          no-cache: true
-
-      - name: Lint
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
-        run: |
-          # A manual run or rewritten history has no usable base commit.
-          git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null || BASE_SHA="origin/${GITHUB_BASE_REF:-dev}"
-          ORCA_CODE_QUALITY_BASE="$BASE_SHA" pnpm run lint
-
-      - name: Check formatting
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: pnpm exec oxfmt --check .
-
-      - name: Typecheck
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: pnpm run typecheck:ci
-
-      - name: Ratchets
-        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        env:
-          ORCA_MAIN_BLOCKING_RATCHET_RUNTIME: bun
-        run: pnpm run check:ratchets
+    uses: oxwhcul/.github/.github/workflows/pr-fast.yml@main
+    with:
+      fetch_depth: 0
+      timeout_minutes: 30
+      node_version: '24'
+      pnpm_version: '12.18.0+sha512.9d7882d5dc82147ecfc4e062aa34834e0ad0296710a1837a1115ae012127d36b7109e321ac1598a1dd0a65597681b1e99917e12ed0d749eae91187943363beb3'
+      bun_version: '1.4.4'
+      setup_cmd: |
+        pnpm install --frozen-lockfile --ignore-scripts
+        if [ -d node_modules/bun ]; then
+          pnpm rebuild bun
+        fi
+        pnpm run --if-present build:packages
+      check_cmd: |
+        export ORCA_BACKGROUND_LAUNCH=1
+        git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null || BASE_SHA="origin/${GITHUB_BASE_REF:-dev}"
+        echo "::group::Lint"
+        ORCA_CODE_QUALITY_BASE="$BASE_SHA" pnpm run lint
+        echo "::endgroup::"
+        echo "::group::Format check"
+        pnpm exec oxfmt --check .
+        echo "::endgroup::"
+        echo "::group::Typecheck"
+        pnpm run typecheck:ci
+        echo "::endgroup::"
+        echo "::group::Ratchets"
+        ORCA_MAIN_BLOCKING_RATCHET_RUNTIME=bun pnpm run check:ratchets
+        echo "::endgroup::"
