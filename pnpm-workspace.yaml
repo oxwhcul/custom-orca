@@ -108,15 +108,16 @@ packageExtensions:
       vfile: ^6.0.0
 
 overrides:
-  dompurify@<3.4.17: 3.4.17
+  dompurify@<3.5.0: 3.5.1
+  'cross-spawn@>=7.0.0 <7.1.1': ^7.1.2
   # Upstream markdown/math packages still require the vulnerable 0.16 line.
   katex@>=0.11.0 <0.18.2: 0.18.10
   # cmdk@1.1.1 pins an older react-dialog, duplicating 16 @radix-ui/* packages in the eager renderer boot graph.
   '@radix-ui/react-dialog': 1.1.23
   # i18next-cli@1.74.2 pins glob@^13.0.6 (newer 1.83+ breaks localization extraction on BOT_ACCESS_COPY); GHSA-qxr8-q827-836c is fixed in 14.0.6.
   'i18next-cli>glob': ^14.0.6
-  # @electron/universal, @eslint/config-array, app-builder-lib, and i18next-cli still require minimatch 9/10; GHSA-c859-jr93-m5j4 is fixed in 11.0.8.
-  'minimatch@>=7.4.0 <=11.0.7': ^11.0.9
+  # @electron/universal, @eslint/config-array, app-builder-lib, and i18next-cli still require minimatch 9/10; GHSA-c859-jr93-m5j4 is fixed in 11.0.8 and GHSA-3924-r96c-gp9w in 11.0.10.
+  'minimatch@>=7.4.0 <=11.0.9': ^11.0.10
   # app-builder-lib@26.15.3 and node-gyp@12.4.0 still require tar 7.x; tar@8.0.2 fixes all open 7.x advisories (tar is patched to keep streaming extract() for node-gyp).
   'app-builder-lib@26.15.3>tar': 8.0.2
   'node-gyp@12.4.0>tar': 8.0.2
