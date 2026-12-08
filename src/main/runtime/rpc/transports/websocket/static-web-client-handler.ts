@@ -6,6 +6,8 @@ import { readBundledWebClientFiles } from '../../../../../shared/web-client/bund
 
 const STATIC_WEB_ALLOWED_PATHS = new Set(['/web-index.html'])
 const STATIC_WEB_ALLOWED_PREFIXES = ['/assets/', '/cmaps/', '/standard_fonts/', '/wasm/']
+const HEALTH_ENDPOINT_PATH = '/api/health'
+const HEALTH_RESPONSE_BODY = Buffer.from(JSON.stringify({ status: 'ok' }))
 const STATIC_WEB_CONTENT_TYPES = new Map([
   ['.css', 'text/css; charset=utf-8'],
   ['.html', 'text/html; charset=utf-8'],
@@ -40,7 +42,10 @@ function applySecurityHeaders(response: ServerResponse): void {
 }
 
 /** A server without a web client still answers plain HTTP, so callers fail fast instead of hanging. */
-export const answerWithoutWebClient: RequestListener = (_request, response) => {
+export const answerWithoutWebClient: RequestListener = (request, response) => {
+  if (tryHandleHealthRequest(request, response)) {
+    return
+  }
   applySecurityHeaders(response)
   writeHttpStatus(response, 404)
 }
@@ -59,8 +64,40 @@ export function createStaticWebClientHandler(staticRoot: string): RequestListene
     return answerWithoutWebClient
   }
   return (request, response) => {
+    if (tryHandleHealthRequest(request, response)) {
+      return
+    }
     void handleStaticRequest(resolvedRoot, files, request, response)
   }
+}
+
+function tryHandleHealthRequest(request: IncomingMessage, response: ServerResponse): boolean {
+  if (!request.url) {
+    return false
+  }
+  const pathname = parseNormalizedPathname(request.url)
+  if (pathname !== HEALTH_ENDPOINT_PATH) {
+    return false
+  }
+  if (response.destroyed) {
+    return true
+  }
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    response.setHeader('Allow', 'GET, HEAD')
+    writeHttpStatus(response, 405)
+    return true
+  }
+  response.statusCode = 200
+  applySecurityHeaders(response)
+  response.setHeader('Content-Type', 'application/json; charset=utf-8')
+  response.setHeader('Content-Length', HEALTH_RESPONSE_BODY.byteLength)
+  response.setHeader('Cache-Control', 'no-store')
+  if (request.method === 'HEAD') {
+    response.end()
+    return true
+  }
+  response.end(HEALTH_RESPONSE_BODY)
+  return true
 }
 
 async function handleStaticRequest(
@@ -151,24 +188,32 @@ async function handleStaticRequest(
   stream.pipe(response)
 }
 
-function parseStaticPathname(rawUrl: string | undefined): string | null {
-  if (!rawUrl) {
-    return '/web-index.html'
-  }
+function parseNormalizedPathname(rawUrl: string): string | null {
   let pathname: string
   try {
     pathname = decodeURIComponent(new URL(rawUrl, 'http://127.0.0.1').pathname)
   } catch {
     return null
   }
-  if (pathname === '/' || pathname === '/index.html') {
-    return '/web-index.html'
-  }
   if (pathname.includes('\0') || pathname.includes('\\') || pathname.split('/').includes('..')) {
     return null
   }
   if (posix.normalize(pathname) !== pathname) {
     return null
+  }
+  return pathname
+}
+
+function parseStaticPathname(rawUrl: string | undefined): string | null {
+  if (!rawUrl) {
+    return '/web-index.html'
+  }
+  const pathname = parseNormalizedPathname(rawUrl)
+  if (!pathname) {
+    return null
+  }
+  if (pathname === '/' || pathname === '/index.html') {
+    return '/web-index.html'
   }
   return mapProxyPrefixedStaticPathname(pathname)
 }
